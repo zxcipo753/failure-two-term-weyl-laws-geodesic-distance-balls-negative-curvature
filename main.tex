@@ -1,0 +1,1691 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=27mm,footskip=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype,etoolbox}
+\usepackage{xcolor}
+\definecolor{inklink}{RGB}{29,50,70}
+\usepackage[colorlinks=true,allcolors=inklink,bookmarksnumbered=true,
+  pdftitle={Failure of Two-Term Weyl Laws on Geodesic Distance Balls in Complete Negatively Curved Manifolds},
+  pdfauthor={Peiwei Wu and Qian Peng}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{\nolinkurl{#1}}}}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{1.45em}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=4000
+\title{\bfseries Failure of Two-Term Weyl Laws\\
+on Geodesic Distance Balls in Complete\\
+Negatively Curved Manifolds}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 29, 2026}
+
+\makeatletter
+\patchcmd{\@maketitle}{\vskip 2em}{\vskip .25em}{}{}
+\makeatother
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+
+\begin{abstract}
+For every $d\ge2$ we construct a complete smooth metric of variable,
+strictly negative sectional curvature on $\R^d$ and a geodesic distance ball
+for which both the Dirichlet and the Neumann two-term Weyl laws fail.
+An open set in the full collision section returns at a common time.
+The distance constraint forces a nonzero shear along every diameter, so our
+open periodic families must avoid normal incidence. On a surface we invert a
+scalar action for six reflected legs. In higher dimensions we construct
+equal transverse rotations and change the metric along disjoint radial
+tubes to put open impact patches at exactly the same distance from one
+point. For each boundary condition, intervals of width
+$O(\lambda^{-1})$ contain at least $c\lambda^{d-1}$ eigenfrequencies
+along an unbounded sequence of centers $\lambda$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Every normal chord of a Hadamard ball is a diameter. Tilting the
+initial direction moves the second impact to first order. Can the
+boundary nevertheless focus enough oblique rays to destroy the second
+term of the Weyl law?
+
+Write $N_{\mathcal B}(\lambda)$ for the number of eigenfrequencies
+$\lambda_j^{\mathcal B}$ of the scalar Dirichlet or Neumann Laplacian
+at most $\lambda$, counted with multiplicity. Thus the corresponding
+eigenvalues lie in $[0,\lambda^2]$.
+
+\begin{theorem}\label{thm:main}
+For every integer $d\ge2$ there exist a complete $C^\infty$ metric $g$
+of nonconstant sectional curvature $K<0$ on $\R^d$, a point $p$ and a
+radius $R>0$ with the following properties.
+
+The distance ball $\Omega=\{x:d_g(p,x)\le R\}$ has a nonempty open set of
+periodic states in its full inward unit collision section.
+The impacts are transverse and oblique. The least collision period
+and the unit-speed return time are constant on this set. The periodic
+states have positive collision flux and their flow-out has positive
+interior Liouville measure.
+
+For each $\mathcal B\in\{D,N\}$ there are $c,C>0$ and arbitrarily large
+$\lambda_*$ for which
+\[
+ \#\{j:|\lambda_j^{\mathcal B}-\lambda_*|\le C/\lambda_*\}
+     \ge c\lambda_*^{d-1}.
+\]
+For neither boundary condition are there constants $a,b$ such that
+\[
+ N_{\mathcal B}(\lambda)=a\lambda^d+b\lambda^{d-1}+o(\lambda^{d-1}).
+\]
+\end{theorem}
+
+Ivrii's theorem gives the usual two-term expansion when the periodic
+billiard rays have measure zero \cite{Ivrii,Review}. With
+$c_j=(2\pi)^{-j}\vol(B^j_{\rm Eucl}(1))$ the expected coefficients are
+\[
+ a=c_d\vol_g(\Omega),\qquad
+ b=\frac{\varepsilon_{\mathcal B}}4 c_{d-1}\area_g(\partial\Omega),
+ \qquad \varepsilon_D=-1,\quad\varepsilon_N=1 .
+\]
+We prove failure directly from a common return on an open set, without
+assuming a converse to the nonperiodicity theorem.
+
+The two constructions have the following parameters. In the second row
+$Q$ is any sufficiently large even integer, and $\Delta,\delta>0$ are
+specified in \sect{sec:distance}.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Dimension & Center and radius & Least hit count & Return time\\
+\midrule
+$d=2$ & Polar origin, $R=\arsinh 2$ & $6$ & $12\arsinh 1$\\
+$d\ge3$ & Axial midpoint, $R=1+\Delta\delta^2/2$ & $2Q$ & $4Q$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Replacing $g$ by $R^{-2}g$ gives unit radius, divides the return times
+by $R$ and multiplies the eigenfrequencies by $R$.
+
+\subsection{The role of the center}
+
+Two nearby results illustrate why both hypotheses on the geometry matter.
+Peng and Wu \cite[Theorems B and E]{Gevrey} construct strictly convex
+nontrapping tables diffeomorphic to balls. Theorem B gives prescribed
+length and least period $2N$ for $N\ge d$, with variable negative
+curvature arbitrarily close to $-1$. Theorem E realizes every even least
+period at least four in negative curvature. It already uses equal windings
+at distinct separation nodes, controls transverse sectional curvature
+and contains the axial curvature calculation underlying \eqref{eq:24}.
+These examples prescribe two end caps independently of a center.
+In \sect{sec:diam} we show intrinsically why the resulting tables
+cannot be distance balls in a Hadamard manifold.
+
+Conversely, the radial examples of Peng and Wu
+\cite[\S\S\,7--8]{Criterion} \emph{are} distance balls. Their metrics
+$a(r)^2\,dr^2+r^2g_{\mathbb S^{d-1}}$ extend through the Euclidean
+collar to complete metrics. The distance to $r=1$ from the origin is
+$\int_0^1 a(r)\,dr$, since every curve costs at least the corresponding
+radial variation. Both laws fail for one of the examples with atomless
+period distribution. Its radial sectional curvature takes both signs.
+Here the boundary must be a distance level of the final complete metric
+with variable $K<0$ everywhere. The radial construction is then ruled
+out by a strict twist inequality.
+
+The cluster scale also has precedents. Wu and Peng
+\cite[Theorem B]{Clusters} obtain fixed energy width on a prescribed
+progression for the negatively curved two-cap tables. Their
+\emph{Curvature thresholds} \cite[\S\,8]{Thresholds} gives a stronger
+general implication from an open family of common primitive period,
+with a cluster at every sufficiently high center of the corresponding
+progression. We need only one center per large dyadic shell.
+The issue here is the realization of the common return subject to the
+distance and curvature constraints.
+
+\subsection{Two ways to preserve a distance level}
+
+For $d=2$ we start with a regular hyperbolic hexagon. Changing the
+radial Jacobi equation on the six spokes makes the linearized return
+the identity. The normal Jacobi fields along interior subarcs of the
+sides then see every line in the two-dimensional section.
+Sections~\ref{sec:surface} and~\ref{sec:inverse} use this coverage to
+correct the nonlinear return while leaving the radial segments to the
+impact patches untouched.
+
+The conformal return-map method of Liu, Liu, Ures and Zhang
+\cite[\S\S\,3--4]{LLUZ} is closely related. For geodesics near the
+round two-sphere they express the variation by a weighted integral,
+average the spatial gradient along a segment and change from angular
+and scalar Fourier variables to a covector. They analyze a normal
+operator of order $-1$ and use a tame inverse and the Nash--Moser
+theorem to realize local symplectic maps
+\cite[Lemma 3.2 and Theorem 4.2]{LLUZ}. For the reflected problem the
+additive constant of a generating function records the length.
+We therefore solve for the scalar mixed action itself on six legs.
+We insert the filter $|\tau|$ in \eqref{eq:11} before composition.
+It cancels the frequency Jacobian, giving an order-zero operator
+close to the identity at the current metric. We construct its inverse and prove convergence
+of the smoothed corrections, including the constant mode.
+
+For a section of dimension $2k$, a position perturbation along one
+flight supplies $k$ transverse frequencies and one time parameter.
+If $k>1$ these cannot parametrize an open set of section frequencies
+by the same substitution. Instead, \sect{sec:flights} uses separated
+motions with equal rotation angles close to $\pi$. Two transverse modes
+in quadrature place the impacts around a circle to first order.
+In \sect{sec:distance} the chords stay far enough from the corresponding
+radial segments to permit changes of the metric along the latter.
+A single choice of radius cancels the leading distance error at all
+the impacts. A unit eikonal equation then fixes the distance on open
+patches around them.
+
+Section~\ref{sec:spectrum} proves the common spectral conclusion by
+localizing the half-wave and counting positive spectral weights.
+All geometric constructions, the action inverse and the passage from
+the return to clusters are proved here. No result from a 2025--2026
+preprint is used as a premise.
+
+\section{Restrictions imposed by a distance sphere}\label{sec:diam}
+
+Let $S=\partial B_R(p)$ in a smooth complete simply connected
+manifold with $K\le0$. The exponential map is a diffeomorphism.
+For $r=d_g(p,\cdot)$ and $X\perp\nabla r$ at distance $t>0$, the index
+form of the radial Jacobi field $J$ from $0$ to $X$ gives
+\[
+ \Hess r(X,X)\ge\int_0^t |J'(s)|^2\,ds\ge |X|^2/t .
+\]
+The last inequality follows by parallel transport and Cauchy--Schwarz.
+Thus $\Hess(r^2/2)\ge g$, including at $p$ by smoothness, and the
+outward second fundamental form of $S$ is at least $g_S/R$.
+In particular, a geodesic chord of length $\ell$ joining points of $S$,
+parametrized at constant speed on $[0,1]$, satisfies
+\[
+ r(\gamma(t))^2\le R^2-t(1-t)\ell^2.
+\]
+Every open chord lies strictly inside the ball. This lets us calculate
+hits on selected patches before determining the rest of the wall.
+
+\subsection{The shear at a diameter}
+
+Identify an inward unit state with its tangential covector in the open
+unit coball bundle of $S$. Let $B$ be one flight followed by specular
+reflection and set $a(\exp_p Rv)=\exp_p(-Rv)$ for unit $v$.
+
+\begin{lemma}\label{lem:shear}
+The zero section is exactly $\Fix(B^2)$. At $(x,0)$ the derivative of
+$B^2$ is a shear with negative definite upper-right block
+$T_x^*S\to T_x S$. No open set on which a fixed positive iterate is the
+identity can accumulate at a normal state.
+\end{lemma}
+
+\begin{proof}
+Gauss' lemma gives $B(x,0)=(a(x),0)$. A two-hit ray must retrace
+the unique geodesic joining its endpoints, so it reverses normally at
+each end. Set $L(x,y)=d_g(x,y)$ for distinct wall points and take
+$y=a(x)$, $A=da_x$. First variation gives
+$\xi=-L_x$, $\eta=L_y$ for the input and output covectors.
+The mixed derivative $L_{xy}$ is invertible. Varying the initial
+tangential covector at fixed $x$ varies the endpoint by a normal
+Jacobi field starting from zero, up to a hit-time term along the ray.
+The normal component is invertible by absence of conjugate points
+and is tangent to the wall at arrival.
+
+Differentiating $L_x(x,a(x))=0$ gives
+$H_x=L_{xx}=-L_{xy}A$. Since $L\le 2R$ with equality at this pair,
+$H_x$ is negative semidefinite, hence negative definite by invertibility.
+The same holds for $H_y=L_{yy}$. The differential along the zero
+section has diagonal blocks $A,A^{-T}$ by symplecticity. Its remaining
+block is $-L_{xy}^{-1}=A H_x^{-1}$. Consequently
+\[
+ DB_{(x,0)}=
+ \begin{pmatrix}A&A H_x^{-1}\\0&A^{-T}\end{pmatrix},
+ \qquad
+ D(B^2)_{(x,0)}=
+ \begin{pmatrix}I&S_x\\0&I\end{pmatrix},
+ \quad S_x=H_x^{-1}+A^{-1}H_y^{-1}A^{-T}<0 .
+\]
+At the zero covector the splitting into the tangent space of the zero
+section and the vertical space is canonical. Thus the sign of this
+quadratic form on $T_x^*S$ is intrinsic. The $m$th power has shear
+$mS_x$, and an odd iterate moves the base point. Continuity of the map
+and its differential proves the last assertion.
+\end{proof}
+
+In fact the base-point equation alone for a fixed even iterate has
+locally just the normal branch, by the implicit function theorem.
+In the two-cap examples of \cite[Theorems B and E]{Gevrey} and
+\cite[Theorem B]{Clusters}, the orthogonal axial state lies in the
+closure of the open family of resonant regular tori. A fixed even
+iterate therefore has identity differential at that state.
+Equivalently, the transverse eigenvalues of the two-hit map are
+$\exp(\pm 2\pi i r_i)$ with $r_i=i/N$ in the first construction and
+$r_i=1/N$ in the equal-winding construction, all different from one.
+Either test contradicts Lemma~\ref{lem:shear}. Changing coordinates,
+moving the putative center or extending the unchanged table into a
+complete Hadamard manifold cannot remove this obstruction.
+
+\subsection{Analytic and rotationally symmetric balls}
+
+For a real analytic Hadamard metric the sphere is analytic by the
+exponential inverse. All inward flights exit transversely by strict
+convexity of $r^2/2$. Thus each iterate is analytic on the connected
+open coball bundle. Positive measure of the periodic set would give
+some iterate equal to the identity on a set of positive measure, hence
+everywhere, contradicting Lemma~\ref{lem:shear}. For the broader
+quasianalytic setting see \cite[Corollary 4.6]{NS} and
+\cite[Theorem A]{Gevrey}.
+
+There is also an elementary obstruction without analyticity. For a
+rotationally symmetric metric $dr^2+f(r)^2g_{\mathbb S^{d-1}}$ about
+$p$, we have $f(0)=0$, $f'(0)=1$ and $f''\ge0$ by nonpositive radial
+curvature. A nonradial trajectory stays in a meridian two-plane with
+conserved angular momentum magnitude $l\in(0,f(R))$. Its polar angle
+per flight is
+\[
+ \Theta(l)=2\int_{f^{-1}(l)}^R
+ \frac{l\,dr}{f(r)\sqrt{f(r)^2-l^2}}
+ =2\int_0^{\arccos(l/f(R))}
+ \frac{du}{f'(f^{-1}(l\sec u))}.
+\]
+The substitution $f(r)=l\sec u$ removes the endpoint singularity.
+The integrand is positive and nonincreasing in $l$, and the upper
+limit has strictly negative derivative. Thus $\Theta'(l)<0$.
+A periodic trajectory requires $\Theta(l)/(2\pi)$ rational, so the
+periodic set is contained in countably many null momentum shells
+together with the zero section. Both constructions below break this
+rotational symmetry.
+
+\section{A six-hit orbit on a distance disk}\label{sec:surface}
+
+We construct the surface of Theorem~\ref{thm:main}. We work on the
+plane with center $p$ at the origin of a hyperbolic polar chart. We will use
+\[
+ R=\arsinh2,\quad L=2\arsinh1,\quad
+ \sinh R=2,\quad \cosh R=\sqrt5,\quad \cosh L=3,\quad \sinh L=2\sqrt2 .
+\]
+We tune the shape operator of the distance circle at six points. We then
+change the metric along the sides to correct the full return by the convergent
+iteration of \sect{sec:inverse}.
+
+\subsection{Prescribing the radial Jacobi data}
+
+Start with $g_H=dr^2+\sinh^2 r\,d\theta^2$. Take the regular hexagon with vertices
+$r=R$, $\theta=j\pi/3$, in order. Each side has length $L$ by the cosine rule. Its
+absolute normal speed $c$ at either end satisfies
+\[
+ c=\coth R\,\tanh(L/2)=\sqrt{5/8}.
+\]
+Indeed differentiating the side length as both radii increase gives $2c$. The
+positive tangential speed is $p_*=\sqrt{1-c^2}$. To make the one-step linearized
+map have trace one, as computed below, we prescribe the outward curvature
+\begin{equation}\label{eq:1}
+ \kappa_*=\frac{c(\cosh L+1/2)}{\sinh L}=\frac{7\sqrt5}{16}.
+\end{equation}
+The closed radial subsegments $1/20\le r\le 4/3$ on the six vertex rays miss all
+six closed sides. This follows from the angular sectors of the chords and strict
+monotonicity of their polar angles. Take a smooth angular cutoff $\chi_0$ between
+0 and 1, periodic with period $\pi/3$, equal to one near the vertex rays and
+supported so narrowly that the corresponding closed strips still miss the sides.
+Leave an open angular gap in each sector. Let $b$ be a smooth cutoff between 0 and
+1 supported in $(1/20,4/3)$, equal to 1 on $[1/10,6/5]$. All plateau cutoffs here
+and below may use the transition $e(x)/(e(x)+e(1-x))$ with $e(x)=\exp(-1/x)$ for
+$x>0$ and zero otherwise.
+
+For a positive multiple $m$ of six set
+\[
+ f_m=\chi_0(\theta)(1-\cos m\theta)/m^2,\qquad
+ u=-a b(r)\sinh^2 r\, f_m,\qquad g_0=e^{2u}g_H .
+\]
+Here $0\le a\le 99/100$. The hyperbolic Laplacian with the divergence-of-gradient
+sign gives
+$\Delta_H u=-a b f_m''+O(m^{-2})$ uniformly. Indeed
+\[
+ f_m''=\chi_0\cos m\theta+2m^{-1}\chi_0'\sin m\theta
+     +m^{-2}\chi_0''(1-\cos m\theta)\le 1+O(m^{-1}).
+\]
+The radial terms are $O(m^{-2})$ on the fixed support. Take $m$ large enough that
+$1+\Delta_H u>1/200$ for the entire range of $a$. Thus $K=-e^{-2u}(1+\Delta_H
+u)<0$. The metric is complete since the change is compact. On the six spokes
+$f_m=f_m^\prime=0$, $f_m^{\prime\prime}=1$, so $u=du=0$ and $K=-1+a b$. The spokes
+remain unit radial geodesics in the original parametrization. The sides also
+remain geodesics. By Cartan--Hadamard the vertices have distance exactly $R$ from
+$p$.
+
+At a vertex the curvature of the \emph{distance circle} is $H(R)$ with
+\[
+ H=J'/J,\quad J''=(1-a b)J,\quad J(0)=0,\quad J'(0)=1.
+\]
+This follows by varying the radial unit vector, using Gauss' lemma. $H'=1-a
+b-H^2$. At $a=0$ the value is $\sqrt5/2>\kappa_*$. At $a=99/100$, on the plateau
+of length $11/10$ the coefficient is $1/100$. Comparison even with infinite
+initial logarithmic derivative gives
+\[
+ H(6/5)\le \tfrac1{10}\coth(11/100)<0.92 .
+\]
+For example $\coth x\le 1/x+x/2$ for $x>0$ follows by the power series. Thereafter
+comparison with coefficient 1 gives $H(R)<(0.92+0.25)/(1+0.92\cdot0.25)<\kappa_*$
+since $R<1.45$. Differentiating the Riccati equation in $a$ gives $\partial_a
+H(R)=-\int_0^R bJ^2\,dr/J(R)^2<0$. Choose the unique $a$ giving \eqref{eq:1},
+equivalently the bisection limit. This choice is independent of all later scales.
+
+We use the actual circle of $g_0$ near the vertices as the six sections. Any
+changes confined to compact subarcs of the open sides and sufficiently thin tubes
+around them leave the six small circle patches unchanged, provided curvature stays
+negative. Indeed all radial segments to those patches miss the changes by
+continuity and compactness, and remain globally minimizing. The same argument
+works in a whole neighborhood of each vertex. This will be used only for a fixed
+finite set of closed subarcs.
+
+For definiteness, choose the side supports in \eqref{eq:4} first. They depend only
+on the numbers in \eqref{eq:1}--\eqref{eq:3}. Their angular projections have a
+positive minimum angular distance from the vertex rays. Take the support width of
+$\chi_0$ less than one third of that distance, also observing the earlier
+disjointness requirement. The thin side tubes then leave an angular interval
+meeting neither kind of perturbation. Thus the final smooth wall retains an open
+arc of the original hyperbolic circle. At the vertices its curvature in the
+unchanged hyperbolic collar differs from $\coth R$. In particular it cannot be a
+real analytic embedded circle in the original hyperbolic chart.
+
+\subsection{Coverage by normal Jacobi fields}
+
+Write $s$ for increasing wall arclength from the distinguished vertex on each
+patch and $p_t$ for tangential momentum. Orient the surface so that rotating the
+outward normal through $+\pi/2$ gives the positive wall tangent. Use as screen
+along a flight its velocity rotated by $+\pi/2$. In the parallel screen the normal
+Jacobi data at departure are
+\begin{equation}\label{eq:2}
+ (j,j')=(-c\,ds,\ \kappa_* ds-dp_t/c).
+\end{equation}
+At arrival before reflection they are $(c\,ds,\ \kappa_*ds+dp_t/c)$ in that
+vertex's variables. In fact the two velocities are $\mp c n+p_t T$ with $n'=
+\kappa_* T$ along the wall. Differentiating and projecting gives these formulas.
+The hit-time correction is along the velocity and does not change the normal data.
+Thus resetting the screen after reflection gives the minus sign in the one-step
+matrix
+\[
+ P(t)=\begin{pmatrix}\cosh t&\sinh t\\ \sinh t&\cosh t\end{pmatrix},
+ \qquad M=-\begin{pmatrix}1&0\\-2\kappa_*/c&1\end{pmatrix} P(L).
+\]
+The ambient curvature along each side is still $-1$. In particular
+\[
+ \det M=1,\qquad \tr M=-2\cosh L+2\kappa_*\sinh L/c=1.
+\]
+Cayley--Hamilton gives $M^3=-I$ and $M^6=I$. The six-step differential in
+$(s,p_t)$ is the identity as well.
+
+Let $C$ be the matrix in \eqref{eq:2}, of determinant one. The row mapping initial
+variation to normal position at arclength $t$ on side $j$ is
+\begin{equation}\label{eq:3}
+ A_j(t)=(\cosh t,\sinh t)M^j C,\qquad
+ \det\begin{pmatrix}A_j\\A_j'\end{pmatrix}=1,\qquad A_j(L)=-A_{j+1}(0).
+\end{equation}
+
+\begin{lemma}\label{lem:cover}
+The directions $[A_j(t)]$, $0<t<L$, cover the entire projective line.
+They still do so with $t$ restricted to the open support intervals
+specified below.
+\end{lemma}
+
+\begin{proof}
+Drop $C$ and change row coordinates by a positive-determinant matrix conjugating
+$M$ to an orthogonal matrix. Such a change exists by averaging an inner product
+over the six powers. The signed angle from $(1,0)$ to $(1,0)M$ in the new
+coordinates is $-\pi/3$, since the trace is one and the original determinant of
+the two rows is $-\sinh L$. Each arc turns positively and through less than $\pi$
+since $(\cosh t,\sinh t)$ stays in a pointed sector. Hence it turns through
+$2\pi/3$. The three successive starting lines are spaced by $\pi/3$ modulo $\pi$.
+Each endpoint lies inside another arc, and the open arcs cover the
+projective line. Invertible coordinate changes preserve this conclusion.
+
+An explicit common weight with compact interior support is
+\[
+ r(t)=\tanh(t)/\sqrt{2},\qquad
+ \beta(t)=e(r(t)-1/25)\,e(3/5-r(t)).
+\]
+Here is a direct coverage check for these smaller arcs. In coordinates
+$(j,\sqrt{2}j')$ the row before applying the powers is projectively $(1,r)$,
+$0<r<2/3$, and the step becomes
+\[
+ M_s=\begin{pmatrix}-3&-2\\13/2&4\end{pmatrix}.
+\]
+The image of the starting row $(1,1/25)$ under $M_s^{-1}$ has slope
+$(2-3/25)/(4-13/50)=94/187$, strictly between $1/25$ and $3/5$. In the
+orthogonalized coordinates this point is a positive rotation by $\pi/3$ from that
+starting line. Hence each reduced open arc is longer than the spacing $\pi/3$ of
+the rotated starts. The final fixed change of coordinates to initial variables
+preserves coverage.
+\end{proof}
+
+Put
+\begin{equation}\label{eq:4}
+ D(\ell)=\sum_{j,t:\,[A_j(t)]=\ell}\beta(t)^2,\qquad
+ \eta_j(t)=\beta(t)/D([A_j(t)]) .
+\end{equation}
+The sum uses $0<t<L$, with $\ell$ an unoriented line. By \eqref{eq:3} it is smooth
+and strictly positive. Each arc is one-to-one in directions. Thus
+$\sum_{[A_j(t)]=\ell}\beta(t)\eta_j(t)=1$ for each line $\ell$.
+This normalization is what permits inversion of the first variation.
+
+\subsection{The metric controls and the scalar return equation}
+
+Use signed Fermi coordinates $(t,y)$ along each side, positive $y$ in the screen
+direction. Around the compact supports of $\beta$ the metric is $dy^2+\cosh^2
+y\,dt^2$. The six tubes can be taken disjoint, missing all radial segments to the
+vertices and all other sides. Let $H_0=100(1+\max_{j,t}|A_j(t)|)$ and let $\zeta$
+be one for $|v|\le H_0/2$ and zero for $|v|\ge H_0$. For $\epsilon>0$ the final
+metric in these tubes is
+\begin{equation}\label{eq:5}
+ g_{\epsilon,h}=
+ \exp\{2\epsilon^2 \beta(t)\zeta(y/\epsilon) h_j(t,y/\epsilon)\}g_0 .
+\end{equation}
+Elsewhere it is $g_0$. The six real functions $h_j$ are smooth periodic functions
+on rectangles with $t$ period $4L$ and $v$ period $4H_0$, centered at zero. The
+cutoffs make \eqref{eq:5} intrinsic on the designated tubes. A sufficiently small
+fixed $C^2$ bound on $h$ and sufficiently small $\epsilon$ ensure strictly
+negative curvature by the conformal formula, since two transverse derivatives cost
+at most $\epsilon^{-2}$. Each change is compact. Nonconstant curvature persists on
+the spokes.
+
+Use mixed variables $z=(x,\xi)$, $|z|\le 4$, prescribing initial position
+$s_0=\epsilon x$ and terminal momentum $p_6=p_*+\epsilon\xi$ after six hits. The
+path is the branch near the hexagon. Denote its initial momentum by $p_0$, last
+position by $s_6$ and length by $\mathcal L$. Define
+\begin{equation}\label{eq:6}
+ F(\epsilon,h)(z)=
+ \epsilon^{-2}\{\mathcal L-6L-(p_*+\epsilon\xi)(s_6-s_0)\}.
+\end{equation}
+All six reflections are on the unchanged patches. The chords are the actual first
+flights by strong convexity of squared distance. First variation cancels all
+intermediate endpoint contributions and gives
+\begin{equation}\label{eq:7}
+ d_z F=\left(\xi-\frac{p_0-p_*}{\epsilon}\right)dx+
+              \left(x-\frac{s_6}{\epsilon}\right)d\xi .
+\end{equation}
+In fact $d\mathcal L=p_6\,ds_6-p_0\,ds_0$ for a fixed metric. Subtracting
+$d[p_6(s_6-s_0)]$ leaves $(p_6-p_0)\,ds_0-(s_6-s_0)\,dp_6$.
+Thus $F=0$ on a disk gives the identity on the corresponding \emph{open} initial
+section, with length exactly $6L$. The six different patches rule out any earlier
+full-state return there.
+
+\paragraph{Regularity at zero scale.}
+We justify the mixed coordinates in \eqref{eq:6} and their regularity at
+$\epsilon=0$. Work first in initial variables $(s_0/\epsilon,(p_0-p_*)/\epsilon)$.
+Free propagation in the fixed gaps and transverse hit maps are smooth. Subtraction
+of the central state and division by $\epsilon$ give smooth scaled maps by
+Taylor's formula. In a tube use $t$ as parameter, possible since the central
+velocity has $dt/d\ell=1$. Put $y=\epsilon v$, $dy/dt=\epsilon w$. The geodesic
+graph equation is
+\[
+ y''=-\Gamma^y_{tt}-2\Gamma^y_{ty}y'-\Gamma^y_{yy}(y')^2
+       +y'(\Gamma^t_{tt}+2\Gamma^t_{ty}y'+\Gamma^t_{yy}(y')^2).
+\]
+At $y=\epsilon v$ the unperturbed right side vanishes at $\epsilon=0$. The
+connection changes by smooth factors times $\epsilon\partial_v(\beta\zeta h_j)$ or
+$\epsilon^2\partial_t(\beta\zeta h_j)$. After division by $\epsilon$ the equation
+for $w'$ is smooth down to zero, involving only the control and first derivatives.
+At $(\epsilon,h)=(0,0)$ these scaled maps are exactly the Jacobi maps above. On a
+slightly larger compact set of initial variables, continuous dependence gives
+existence, bounded scaled deviations and closeness in $C^1$ to the linear maps for
+small $\epsilon,\|h\|_{C^2}$. In particular solving for the scaled initial
+momentum from $\xi$ is a uniform implicit-function step with derivative close to
+one. These arguments also give smooth dependence at every finite differentiability
+order with sufficiently many derivatives of the control. Throughout the paths
+under consideration $|v|<H_0/2$.
+
+Write $Y_j(t,z)=v$ on the resulting path and $w_j(t,z)=d\ell/dt>0$ for its metric
+speed in this parameter. They equal $A_j(t)z,1$ at $(0,0)$ since the mixed
+variables then agree with initial variables. \paragraph{Variation of the action.}
+At fixed mixed data, varying the metric in \eqref{eq:6} gives
+\begin{equation}\label{eq:8}
+ L_{\epsilon,h} v(z):=D_h F(\epsilon,h)v(z)
+ =\sum_j\int \beta(t) w_j(t,z)\,v_j(t,Y_j(t,z))\,dt .
+\end{equation}
+Here $v$ denotes a control variation. The terminal variation cancels by the
+specified momentum, and the factor $\epsilon^2$ in \eqref{eq:5} cancels the
+divisor in \eqref{eq:6}. This cancellation is important for uniformity.
+
+At $h=0$, the numerator of \eqref{eq:6} vanishes through first order in $\epsilon$
+by endpoint variation, so division gives a smooth extension. By \eqref{eq:7} and
+$M^6=I$ its limit is constant, zero at $z=0$. For general small controls use
+\begin{equation}\label{eq:9}
+ F(\epsilon,h)=F(\epsilon,0)+\int_0^1 L_{\epsilon,\tau h} h\,d\tau .
+\end{equation}
+This proves the claimed smooth extension, with $F(\epsilon,0)=O(\epsilon)$ in
+every fixed smooth norm. Equations \eqref{eq:8}--\eqref{eq:9} give uniform bounds
+for the first two variations into $C^0$ on a small $C^5$ ball, directly by the
+scaled ODE and the implicit step.
+
+\sect{sec:inverse} specifies $h$ by an iteration and proves $F=0$ on $|z|<1$ for
+$\epsilon=N_0^{-800}$ and every sufficiently large integer $N_0$. The reference
+hexagon serves to compute the linearization. Its individual sides need not remain
+geodesics after this correction.
+
+\section{Inverting the reflected scalar action}\label{sec:inverse}
+
+\begin{proposition}\label{prop:inverse}
+For every sufficiently large integer $N_0$ and $\epsilon=N_0^{-800}$, there
+exist six smooth controls in \eqref{eq:5}, arbitrarily small in $C^2$ as $N_0$
+increases, for which $F(\epsilon,h)=0$ on $|z|<1$.
+\end{proposition}
+
+We prove this by constructing a right inverse at each current control.
+The weight in \eqref{eq:4} accounts for overlaps of the six arcs. A frequency
+filter will compensate for the Jacobian in polar Fourier coordinates.
+The last step is an iteration with finite Fourier cutoffs.
+
+\subsection{A right inverse on a disk}
+
+Use a square torus of side 20 centered at zero for $z$. Choose smooth cutoffs
+$0\le\chi,\psi\le1$ with $\chi=1$ on $|z|\le1$, $\supp\chi\subset\{|z|<2\}$,
+$\psi=1$ for $|z|\le2$, $\supp\psi\subset\{|z|<3\}$. Add an auxiliary scalar
+function $k$ on this torus and set
+\begin{equation}\label{eq:10}
+ u=(h,k),\qquad G(u)=\chi F(\epsilon,h)+(1-\chi)k .
+\end{equation}
+Only $h$ enters the metric. Everywhere below $\epsilon$ is small and
+$\|u\|_{H^{50}}$ is small, uniformly. We use the direct sum norms on the indicated
+fixed tori.
+
+Define an operator on smooth periodic $f$ by
+\begin{equation}\label{eq:11}
+ (B f)_j(t,v)=\frac{\eta_j(t)\zeta(v)}{(2\pi)^2}
+ \iint_{\R\times\R^2} e^{i\tau(v-Y_j(t,z'))}
+          |\tau|\,\psi(z') f(z')\,dz'\,d\tau .
+\end{equation}
+All maps here depend on the current $\epsilon,h$. Integrals over a chart have zero
+extensions by their cutoffs. The inner integral in $z'$ decreases rapidly in
+$\tau$, also after any fixed number of differentiations, because the gradient of
+$Y_j$ stays nonzero. Equivalently, push the density $\psi f$ to the one coordinate
+$Y_j$ and apply the Fourier multiplier $|D|$ on the line. The output is real for
+real inputs.
+
+We show that
+\begin{equation}\label{eq:12}
+ DG(u)(B f,f)=(I+E)f,\qquad \|E\|_{L^2\to L^2}<1/2.
+\end{equation}
+By \eqref{eq:8}, the oscillatory kernel for $\chi L_{\epsilon,h}B$ has phase
+$\tau(Y_j(t,z)-Y_j(t,z'))$ and amplitude
+$\chi(z)\psi(z')\beta(t)\eta_j(t)w_j(t,z)|\tau|/(2\pi)^2$. The evaluation cutoff
+$\zeta$ equals 1. Put
+\[
+ a_j(t,z,z')=\int_0^1 \nabla_z Y_j(t,z'+s(z-z'))\,ds .
+\]
+The phase is $(z-z')\cdot \lambda$ for $\lambda=\tau a_j$. This change from
+$(t,\tau)$ to $\lambda$ has absolute Jacobian $|\tau|\,|\det(a_j,\partial_t
+a_j)|$. On a neighborhood of the compact $t$ supports it is a diffeomorphism onto
+its angular image for $\tau\ne0$ on each side separately. Indeed at zero its
+direction runs strictly monotonically through less than $\pi$ by \eqref{eq:3}, and
+this persists in $C^2$. For each nonzero $\lambda$ in the image there is a unique
+$t$ and a unique \emph{signed} $\tau$ on that side. This is the averaged-gradient
+substitution familiar from \cite[\S\,3]{LLUZ}, now on six separate arcs.
+
+After substitution the kernel is
+\begin{equation}\label{eq:13}
+ \begin{aligned}
+ K(z,z')&=\frac{\chi(z)\psi(z')}{(2\pi)^2}
+ \int_{\R^2} e^{i(z-z')\cdot\lambda}
+             b(z,z',\widehat\lambda)\,d\lambda ,\\
+ b(z,z',\widehat\lambda)&=\sum_{j,t:\,[a_j]=[\lambda]}
+ \frac{\beta(t)\eta_j(t)w_j(t,z)}
+      {|\det(a_j,\partial_t a_j)|}.
+ \end{aligned}
+\end{equation}
+Terms extend smoothly by zero past the angular endpoints. At $(\epsilon,h)=(0,0)$
+one has $b=1$ for every direction by \eqref{eq:3}--\eqref{eq:4}, counting each
+line only once per arc. For small parameters it is close to 1 in any fixed low
+norm allowed by the control bound. The change of variables holds as an oscillatory
+integral. To justify it, regularize \eqref{eq:11} by a compact smooth cutoff in
+$\tau/T$ equal to 1 near zero. After substitution, derivatives in $z,z'$ of that
+cutoff are uniformly bounded on its support because $|a_j|$ stays bounded above
+and below. Pairing with smooth test functions and integrating by parts in $z$
+makes the tail integrable uniformly as $T\to\infty$. The integrand is bounded near
+the frequency origin. In particular, the substitution loses no constant mode.
+
+The constant part of \eqref{eq:13} acts by $\chi f$. With $(1-\chi)f$ this yields
+\eqref{eq:12}, with $E$ given by the same kernel using amplitude
+\[
+ b_0(z,z',\omega)=\chi(z)\psi(z')(b(z,z',\omega)-1).
+\]
+For clarity, an $L^2$ operator bound is a constant times the supremum over
+$\omega$ of its $C^6_{z,z'}$ norm. Expand this compactly supported amplitude in a
+Fourier series in the four box coordinates $(z,z')$. Each coefficient is a bounded
+Fourier multiplier in $\lambda$ on the plane, preceded and followed by
+modulations, with input extended by zero from the box and output restricted to the
+box. Its norm is bounded by the coefficient supremum by Plancherel. The bounds
+$C(1+|n|)^{-6}$ are summable for $n\in\mathbb Z^4$. This proves the estimate,
+including for the periodic box since the complete kernel vanishes near its outer
+edges. The norm is less than $1/2$ for sufficiently small
+$\epsilon,\|u\|_{H^{50}}$ by the scaled equations. In particular
+\begin{equation}\label{eq:14}
+ \mathcal R(u)e=(B f,f),\qquad f=\sum_{\ell=0}^{\infty}(-E)^\ell e
+\end{equation}
+is a right inverse on smooth functions once regularity is checked. The $L^2$ bound
+concerns $E$. A bound for $B$ on $L^2$ is unnecessary.
+
+\subsection{Estimates with a frequency cutoff}
+
+Let $\|\,\cdot\,\|_s$ denote the $H^s$ norm, with nonnegative integer $s$, on each
+indicated torus. The projections $S_N$ keep Fourier indices of Euclidean length at
+most $N$ on each component. For $u=S_N u$, $N\ge2$, $\|u\|_{50}$ small, we prove
+\begin{equation}\label{eq:15}
+ \begin{aligned}
+ \|G(u)\|_s &\le C_s N^s,\\
+ \|\mathcal R(u)e\|_s &\le C_s\sum_{i=0}^{s+10} N^{s+10-i}\|e\|_i .
+ \end{aligned}
+\end{equation}
+Constants in these estimates are independent of $N$ and small $\epsilon$. We also
+use, on the same small ball without a Fourier restriction,
+\begin{equation}\label{eq:16}
+ \|DG(u)v\|_0\le C\|v\|_{50},\qquad
+ \|G(u+v)-G(u)-DG(u)v\|_0\le C\|v\|_{50}^2
+\end{equation}
+when the segment stays in the ball. These follow from \eqref{eq:8}, the scaled
+first variation of its paths and Sobolev embedding.
+
+\paragraph{Differentiating the paths.}
+By Sobolev embedding and the cutoff, $C^j$ norms of the controls are at most $C_j
+N^{(j-48)_+}$, where $r_+=\max(r,0)$. In the compact scaled ODE of
+\sect{sec:surface} the coefficients can therefore be bounded at order $j$ by
+$C_jN^{(j-45)_+}$. The solution maps, including time and initial variables,
+satisfy the same type of bounds. For initial derivatives differentiate the ODE,
+leaving the term linear in the highest derivative on the left. The other terms are
+products with exponents bounded by
+\[
+ (l-b)_+ +\sum_{i=1}^l(j_i-b)_+\le (j-b)_+,\qquad
+ j_i\ge1,\quad \sum j_i=j,\quad b\ge1 .
+\]
+For $l\le b$ the first term is zero and one sums the positive losses.
+For $l>b$, use $(j_i-b)_+\le j_i-1$ in every term. Gronwall's inequality gives the
+bound, since the first coefficient derivatives are bounded. Time derivatives
+follow by the equation or by adjoining time to the state. The identical product
+count works for finite compositions and for inverses with uniformly bounded
+inverse differential, by differentiating the defining identity. In particular
+$Y_j,w_j$ are bounded at order $l$ by $C_l N^{(l-35)_+}$, allowing spare
+derivatives. The compact gap maps, mixed-variable inversion, and the integral in
+\eqref{eq:9} respect these bounds. This proves the first estimate.
+\paragraph{Regularity of the inverse.}
+In \eqref{eq:13} the gradient, one $t$ derivative, the angular inverse and the
+smooth weights give $C^l$ bounds $C_l N^{(l-25)_+}$ for $b_0$ on its support, by
+the same count. Commuting a coordinate derivative with $E$ differentiates the
+amplitude by $\partial_z+\partial_{z'}$ and leaves the phase unchanged. Each
+iterated commutator of order $l$ has $L^2$ norm at most $C_l N^l$ by the
+six-derivative bound. Thus the inverse in \eqref{eq:14} satisfies
+\begin{equation}\label{eq:17}
+ \|f\|_s\le C_s\sum_{i=0}^{s}N^{s-i}\|e\|_i .
+\end{equation}
+Indeed, apply $(I+E)^{-1}$ in $L^2$ to the differentiated equation and induct. To
+justify differentiating initially, simultaneous translations of the kernel have
+bounded first difference quotients in operator norm by the same amplitude
+estimate. Taking the difference quotient of the equation gives bounded $L^2$
+difference quotients of $f$. At subsequent stages apply this argument to the
+equations already differentiated, using the commutators of one higher order. The
+kernel cutoffs stay interior for small translations. This proves smoothness for
+smooth data, also for a fixed smooth untruncated control with constants depending
+on its higher norms.
+\paragraph{The filtered integral.}
+For \eqref{eq:11} at fixed $t$, use coordinates
+$(s',w')=(Y_j(t,z'),\omega_j^\perp(t)\cdot z')$ with $\omega_j=A_j/|A_j|$. This is
+injective on the working disk because the derivative in the $\omega_j$ direction
+is positive. The inverse and its Jacobian on the cut-off support have order $l$
+derivatives bounded by $C_l N^{(l-25)_+}$, including $t$ derivatives. Integrate
+the transformed density in $w'$. A derivative of order $l$ of the resulting smooth
+compactly supported function of $(t,s')$ is bounded by
+\[
+ C_l\sum_{i=0}^l N^{l-i}\|f\|_{C^i}.
+\]
+In a term with $i$ derivatives on $f$, at least $i$ differentiations strike the
+inner maps, each of whose first derivatives is bounded. This gives the displayed
+count. For $|D_{s'}|$ a $C^l$ bound follows from $C^{l+3}$ on this common compact
+support by Fourier inversion and three integrations by parts at high frequency.
+Apply $\|f\|_{C^i}\le C_i\|f\|_{i+2}$ and \eqref{eq:17}. This proves the second
+bound in \eqref{eq:15}, even with 5 in place of 10.
+
+\subsection{A specified smooth limit}
+
+Choose a sufficiently large integer $N_0$, set $\epsilon=N_0^{-800}$, and use
+\begin{equation}\label{eq:18}
+ N_{n+1}=N_n^{3/2},\qquad
+ u_0=0,\quad e_n=G(u_n),\quad v_n=-\mathcal R(u_n)e_n,\quad
+ u_{n+1}=u_n+S_{N_{n+1}}v_n .
+\end{equation}
+Real cutoffs $N_n$ simply specify inequalities on integer Fourier indices. Every
+step uses \eqref{eq:11}--\eqref{eq:14} with the current mixed paths. The controls
+in \eqref{eq:5} are the first six components of $\lim u_n$.
+
+We prove convergence, including the uniform low-norm condition needed in the
+definitions. Suppose $\|e_n\|_0\le N_n^{-a}$, initially with $a=400$. Equation
+\eqref{eq:9} at zero gives the initial bound for large $N_0$. With $N=N_n$,
+\eqref{eq:15} gives $\|e_n\|_D\le C_D N^D$ at every fixed order. Interpolation
+with $D>60a$ gives, for $0\le i\le60$,
+\[
+ \|e_n\|_i\le C_a N^{-a+i+1},\qquad
+ \|v_n\|_{50}\le C_a N^{-a+61}.
+\]
+Independently, $\|v_n\|_s\le C_s N^{s+10}$ at every fixed $s$, by \eqref{eq:15}.
+Consequently
+\[
+ \|(1-S_{N^{3/2}})v_n\|_{50}\le C_s N^{85-s/2}\quad (s>50).
+\]
+Since $DG(u_n)v_n=-e_n$, \eqref{eq:16} bounds the next error by
+\begin{equation}\label{eq:19}
+ C_a N^{-2a+122}+ C_s N^{85-s/2}.
+\end{equation}
+For $a=400$ take $s=2000$. The exponents are $-678$ and $-915$, both strictly
+below $-600$. Increasing $N_0$ absorbs the fixed constants at all stages, and the
+sum of the bounds $C_{400}N_n^{-339}$ keeps every iterate and update segment
+strictly inside the initial small ball. This proves the induction. In particular
+no inverse estimate outside the small ball has been used.
+
+For higher regularity, if $\|e_n\|_0=O_a(N_n^{-a})$ for any integer $a\ge400$, the
+same interpolation gives \eqref{eq:19} with constants depending on $a$.
+Taking $s$ sufficiently large gives $\|e_{n+1}\|_0=O_a(N_{n+1}^{-a-1})$ because
+$2a-122>3(a+1)/2$. The first term of the sequence can be absorbed in the new
+constant. Thus the errors decay to every power for this \emph{fixed} $N_0$.
+Interpolating the rapidly decreasing order-50 increments with the polynomial
+bounds at any larger order proves summability in every Sobolev norm. The limit is
+smooth. By \eqref{eq:16} it satisfies $G=0$, so \eqref{eq:10} gives $F=0$
+on the unit disk. The order-50 bound on the sum of the increments
+tends to zero with $N_0^{-1}$. This proves Proposition~\ref{prop:inverse}.
+
+By \eqref{eq:7}, the initial data $(s_0,p_0)=(\epsilon x,p_*+\epsilon\xi)$
+with $x^2+\xi^2<1$ return in exactly six hits at time $6L$.
+The support and curvature estimates of \sect{sec:surface} apply to the
+limit metric. This proves the geometric assertion of Theorem~\ref{thm:main}
+in dimension two.
+
+\section{Equal transverse rotations in higher dimensions}\label{sec:flights}
+
+Set $k=d-1\ge2$. We first prescribe a metric near an axis and compute
+the exact flight between two coordinate slices. The slices are auxiliary.
+Only patches near a selected oblique circuit will be used on the final
+distance sphere.
+
+\begin{proposition}\label{prop:flight}
+For every sufficiently large even $Q$ there is a smooth metric of
+strictly negative curvature on a neighborhood of a unit-speed axial
+segment $-1\le b\le1$ such that the auxiliary billiard between the
+end slices returns after $2Q$ legs of total length $4Q$ near the axis.
+There are oblique circuits of least period $2Q$ with transverse first
+variation \eqref{eq:28}.
+\end{proposition}
+
+We derive the separated polynomial and action identities used in
+\cite[Theorems B and E]{Gevrey}. In Theorem E the equal windings
+are small. Here each crossing must turn through nearly half a
+revolution. This gives the separation between chords and radial
+corrections needed in \sect{sec:distance}. We start with the curvature
+constraint that this choice of angle entails.
+
+\subsection{A smooth longitudinal profile}
+
+Take a sufficiently large even integer $Q$, and set
+\[
+ \omega=\pi/Q,\qquad r_*=1-1/Q,\qquad \phi=(\pi-\omega)/2 .
+\]
+Use $b\in[-1,1]$ along the axis, with a fixed small continuation beyond both ends.
+Let $\rho$ be the even function proportional to $\exp(-1/(1-s^2))$ on $|s|<1$ and
+zero elsewhere, normalized by $\int_0^1\rho=1$. For a sufficiently small $\eta>0$
+set
+\[
+ q(b)=1+(M/\eta)\rho(b/\eta),\qquad M=3.
+\]
+Let $U,V$ solve $Z''=q Z$ with data $(1,0)$ and $(0,1)$ at zero, respectively.
+They are even and odd, $UV'-U'V=1$, and both are positive for $b>0$. Define
+\[
+ \sigma=\tan(\omega/2)\frac{V(1)}{U(1)},\quad
+ E^2=\sigma^2 U^2+V^2,\qquad w=1+E^2 .
+\]
+Thus $E>0$ and
+\begin{equation}\label{eq:20}
+ E''=q E+\sigma^2/E^3,\qquad
+ \left(\arctan\frac{V}{\sigma U}\right)'=\sigma/E^2 .
+\end{equation}
+For $t<\min w$ put
+\[
+ I(t)=\int_{-1}^1\frac{db}{w(b)-t},\qquad f(t)=(\pi r_*/I(t))^2 .
+\]
+Then $\sigma I(1)=2\phi=\pi r_*$ and $f(1)=\sigma^2$.
+
+The key strict inequality is
+\begin{equation}\label{eq:21}
+ 2\sigma^2 I'(1)/I(1)<1 .
+\end{equation}
+We take the parameters in the order $Q$ large, then $\eta$ small for
+that $Q$. To prove \eqref{eq:21}, first let $\eta\downarrow0$ with $Q$ fixed. On
+$[0,1]$ the limiting solutions are
+\[
+ U=\cosh b+M\sinh b,\qquad V=\sinh b .
+\]
+Convergence is uniform in values and smooth away from zero. Indeed on $[0,\eta]$
+the integral of $q$ is bounded. The first-order system bounds both solutions and
+their derivatives uniformly there, so their values differ from the initial ones by
+$O(\eta)$. Integrating the equation gives limiting derivatives $M,1$ at $\eta$,
+after which $q=1$. For fixed $Q$, $\sigma$ has a positive limit, so both integrals
+in \eqref{eq:21} converge.
+
+In this limit put $D=\sigma(\coth 1+M)=\tan(\omega/2)$ and $y=\sigma(\coth b+M)$
+on the positive half. Then $db/E^2=-dy/(\sigma(1+y^2))$ and
+$\sigma^2/E^2=((y-M\sigma)^2-\sigma^2)/(1+y^2)$. The sign of $2\sigma^2
+I'(1)-I(1)$ is the sign of
+\[
+ \int_D^\infty\frac{y^2-1-4M\sigma y+2(M^2-1)\sigma^2}{(1+y^2)^2}\,dy
+ =
+ \frac{\sigma(\coth 1-M)}{1+D^2}
+   +2(M^2-1)\sigma^2\int_D^\infty\frac{dy}{(1+y^2)^2}.
+\]
+It is strictly negative for large $Q$. This proves \eqref{eq:21} for smooth
+profiles with $\eta$ small. It also shows that $2\sigma^2 I'/I$ at 1 tends to 1 in
+the successive limits $\eta\downarrow0$, $Q\to\infty$. For comparison, with $M=0$
+the leading term is
+$\sigma\coth(1)/(1+D^2)>0$ and dominates the $O(\sigma^2)$ remainder.
+As \eqref{eq:25} will show, this would give positive transverse curvature at
+$b=0$. We use the nonsmooth limit only for these inequalities. All
+metrics use $\eta>0$.
+
+\subsection{The metric and the axis curvature}
+
+Choose distinct nodes $a_i=1+i\nu$, $1\le i\le k$, for sufficiently small $\nu>0$
+so $a_k<\min w$. Put $A(z)=\prod_i(z-a_i)$, $A_i=A/(z-a_i)$. In a neighborhood of
+zero define the even function $t_i(x_i)=a_i+l_i^2$ by the increasing odd change of
+variable
+\begin{equation}\label{eq:22}
+ x_i=\int_0^{l_i}\frac{dh}
+                 {\sqrt{ f(a_i+h^2)\,|A_i(a_i+h^2)|}} .
+\end{equation}
+The intervals of heights are kept disjoint and below $\min w$. Write
+$z_i=t_i(x_i)$ for $i\le k$, $z_d=w(b)$, $G_i=\prod_{j\ne i}|z_i-z_j|$. The local
+metric is
+\begin{equation}\label{eq:23}
+ g_*=\sum_{i=1}^k G_i\,dx_i^2+\frac{G_d}{A(w)}\,db^2 .
+\end{equation}
+The axis is a unit geodesic by reflection symmetry. Denote $h_i(b)=w(b)-a_i$,
+$D_i=|A_i(a_i)|$. On the axis $G_i=D_i h_i$, and $\partial_{x_i}/\sqrt{D_i h_i}$
+are parallel. The coordinate reflections force the curvature operator to be
+diagonal in the corresponding orthonormal bivectors including the axial direction.
+Indeed each unordered coordinate pair has a different character under the
+independent sign changes.
+
+Writing $0$ for the axial direction and $f_i=f(a_i)$, the sectional curvatures on
+the axis are
+\begin{equation}\label{eq:24}
+ \begin{aligned}
+ K_{0i}&=-\frac{(\sqrt{h_i})''}{\sqrt{h_i}}+\frac{f_i}{h_i^2},\\
+ K_{ij}&=-\frac{w'^2}{4h_i h_j}
+          +\frac{f_i/h_i-f_j/h_j}{a_j-a_i}\qquad(i<j).
+ \end{aligned}
+\end{equation}
+For the first formula, the quadratic coefficient of $x_i^2$ in $g_{bb}$ is $-D_i
+f_i/h_i$ since $t_i''(0)=2D_i f_i$. The axial warping contributes the first
+summand and $-\partial_{ii}g_{bb}/(2G_i)$ the second. For the other formula the
+shape eigenvalues of a $b$ slice on the axis are $w'/(2h_i)$. In the slice all
+transverse first derivatives vanish there, while $\partial_{ii}G_j/G_j=2D_i
+f_i/(a_i-a_j)$. The intrinsic curvature formula at such a point and the Gauss
+equation give \eqref{eq:24}.
+
+As $\nu\downarrow0$ the uniform limits on the compact axial interval are
+\begin{equation}\label{eq:25}
+ K_{0i}\longrightarrow -q,\qquad
+ K_{ij}\longrightarrow
+ -\frac{E'^2+\sigma^2/E^2-2\sigma^2 I'(1)/I(1)}{E^2}.
+\end{equation}
+This uses a divided difference in \eqref{eq:24}, with $f'(1)=-2\sigma^2
+I'(1)/I(1)$. The quantity $E'^2+\sigma^2/E^2$ is 1 at zero and has derivative
+$2qEE'$ by \eqref{eq:20}, so it has minimum 1. Equation \eqref{eq:21} proves
+strict negativity, uniformly for sufficiently small positive $\nu$ at fixed
+$Q,\eta$. This gives negative sectional curvature on a sufficiently thin tube. On
+any fixed closed subinterval of $0<|b|\le1$ the iterated limit of both curvatures
+is $-1$ as $\nu\downarrow0$, then $\eta\downarrow0$, then $Q\to\infty$, since
+$E\to\sinh |b|$ there with its first derivative. We shall use a fixed negative
+margin on two such subintervals.
+
+\subsection{The exact map between the end slices}
+
+Work at unit speed. At both slices keep the transverse covectors $p_i$ on
+reflection, reversing longitudinal momentum. For the calculation put
+$dy=db/\sqrt{A(w)}$ and write $p_d=p_y$. Define a polynomial of degree at most $k$
+by
+\[
+ P(z_i)=s_i p_i^2,\qquad s_i=(-1)^{d-i},\qquad 1\le i\le d.
+\]
+The leading coefficient is $\sum p_i^2/G_i=1$ by interpolation. Hamilton's
+equations for half that coefficient in coordinates $(x,y)$ are
+\[
+ \dot x_i=p_i/G_i,\qquad \dot p_i=s_i P'(z_i)\partial_{x_i}z_i/(2G_i)
+\]
+with $x_d=y$. Indeed varying one interpolation node at fixed values changes the
+polynomial by the interpolant of $-P'(z_i)\delta z_i$ at that node and zero
+elsewhere. These equations make the time derivative of every coefficient zero by
+differentiating the interpolation equations. The polynomial is unchanged by
+reflection as well.
+
+For small transverse states $P$ has real simple roots $\beta_i$ near $a_i$, by the
+implicit function theorem at the monic polynomial $A$. The transverse equations
+alone determine $P$ since it is monic.
+For small data the sign of $P'$ near $a_i$ is $-s_i$. Thus
+$P(t_i)=s_i p_i^2$ implies $\beta_i\ge t_i\ge a_i$. The $\beta_i$ Poisson commute
+on the transverse cotangent space. In fact differentiating the transverse
+equations shows that all their differentials belong to the span of
+\[
+ 2s_j p_j\,dp_j-P'(t_j)t_j'\,dx_j\quad (1\le j\le k).
+\]
+The coefficient matrix is invertible since the polynomials $\partial_{\beta_i}P$
+form a basis of degree at most $k-1$ and evaluation at the $t_j$ is invertible.
+The displayed forms use separate canonical pairs. On a free leg
+$p_b=\pm\sqrt{P(w)/A(w)}$ does not vanish. Taking increasing $b$, or increasing
+$-b$ on the reverse flight, as time gives reduced Hamiltonian $-\sqrt{P(w)/A(w)}$
+by solving the energy equation. All these Hamiltonians commute. Thus either
+crossing in the section variables is the time-one map of
+\[
+ -J_0(\beta)=-\int_{-1}^1 \sqrt{P(w)/A(w)}\,db .
+\]
+The roots are fixed along it. The level sets near the axis are products of small
+ovals $p_i^2=s_iP(t_i)$, possibly collapsed, so the calculation stays within the
+chart for sufficiently small initial data.
+
+\paragraph{The action identity.}
+For uncollapsed factors write the positive half-action
+\begin{equation}\label{eq:26}
+ J_i(\beta)=\int_{t_i(x_i)\le\beta_i}\sqrt{|P(t_i(x_i))|}\,dx_i
+     =\frac{1}{\pi r_*}\int_{a_i}^{\beta_i} I(t)\sqrt{|P(t)/A(t)|}\,dt .
+\end{equation}
+Each branch of \eqref{eq:22} contributes
+$dt/(2\sqrt{f(t)|A(t)|})$ in absolute value. We claim the exact identity
+\begin{equation}\label{eq:27}
+ J_0+r_*\sum_{i=1}^k J_i=2.
+\end{equation}
+Take the branch
+\[
+ \Phi(z)=\prod_i\sqrt{\frac{z-\beta_i}{z-a_i}}
+\]
+with cuts $[a_i,\beta_i]$ and limit one at infinity. Its upper boundary
+value on each cut is $i\sqrt{|P/A|}$ and the lower value has the opposite
+sign. Cauchy's formula for $\Phi-1$ gives, at real $w$ above the cuts,
+\[
+ \sqrt{\frac{P(w)}{A(w)}}=1-\frac1\pi\sum_i
+ \int_{a_i}^{\beta_i}\sqrt{\left|\frac{P(t)}{A(t)}\right|}
+                              \,\frac{dt}{w-t}.
+\]
+Small endpoint circles vanish by the inverse square root bound. Integrate in $b$
+to obtain \eqref{eq:27}.
+
+\paragraph{Periods and flight length.}
+We compute the angle lattice directly. On a product of regular ovals integrate the
+vector of one-forms
+\[
+ \sum_i \frac{s_i\,\nabla_\beta P(t_i)}{2p_i}\,dx_i .
+\]
+At a simple turn $dx_i/p_i$ extends as a nonzero multiple of $dp_i$ by the level
+equation. The forms are closed on the torus, and the period columns are
+$2\nabla_\beta J_i$ by differentiation of the action (the endpoint integrand
+vanishes). These period columns are independent because the determinant of the columns
+$s_i\nabla_\beta P(t_i)$ has fixed nonzero sign everywhere by polynomial
+evaluation. Integrate that determinant against the product of positively oriented
+measures $dx_i/(2p_i)$ on the ovals. The integral coordinates modulo these periods
+are a local diffeomorphism onto a torus, hence a covering by compactness, of
+degree one since the generating circles map to a lattice basis. For a Hamiltonian
+depending on $\beta$ its velocity there is its gradient in $\beta$, by implicit
+differentiation of the momentum equations at fixed $x$ and Hamilton's equations.
+This also holds at turns by continuity.
+
+In particular the gradient of $-J_0$ in \eqref{eq:27} is
+$r_*\sum_i\nabla_\beta J_i$, so every leg advances by $r_*/2$ of
+each period column. Since $Q$ is even, $\gcd(Q-1,2Q)=1$. The
+least denominator of this advance is $2Q$. Consequently $2Q$ legs give the
+identity, and their unit-speed length is
+\[
+ 2Q J_0 + 2(Q-1)\sum_i J_i=4Q
+\]
+by integrating $p\,dx+p_b\,db$ around the circuit. Indeed each oval is
+traversed $Q-1$ times in homology and contributes $2(Q-1)J_i$. The formulas extend
+by continuity to collapsed ovals, since the uncollapsed states are dense and all
+hits are transverse. Primitivity on a collapsed torus requires a separate check.
+
+\subsection{A circular first variation}
+
+At either slice put
+\[
+ X_i=\sqrt{D_i h_i(1)}\,x_i,\quad
+ B_i=\frac{h_i(1)}{\sqrt{f_i}}\frac{p_i}{\sqrt{D_i h_i(1)}} .
+\]
+The letter $B_i$ here denotes a scaled momentum. Linearizing the reduced equations
+gives a rotation in each $(X_i,B_i)$ by the rule
+\[
+ (X_i,B_i)\mapsto (X_i\cos\alpha+B_i\sin\alpha,
+                    -X_i\sin\alpha+B_i\cos\alpha),\quad
+ \alpha=\sqrt{f_i}\, I(a_i)=\pi-\omega .
+\]
+Indeed to second order $\beta_i-a_i=D_i f_i x_i^2+p_i^2/D_i$ up to higher terms
+and the quadratic Hamiltonian on a crossing is $\sum_i I(a_i)(D_i f_i
+x_i^2+p_i^2/D_i)/2$. Equality of the rates is exact at \emph{distinct} nodes.
+
+Start on $b=1$ with $X=\delta e_1$, $B=\delta e_2$ for $\delta>0$ sufficiently
+small. At hit $n$ the transverse position in the slice frame is
+\begin{equation}\label{eq:28}
+ X_n=\delta u_n+O(\delta^2),\qquad
+ u_n=(\cos n\alpha,\sin n\alpha,0,\ldots,0).
+\end{equation}
+The scaled momenta are
+$\delta(-\sin n\alpha,\cos n\alpha,0,\ldots,0)+O(\delta^2)$,
+perpendicular to the positions to first order. All $2Q$ vertices are distinct for
+small $\delta$ since the vectors on the same end are distinct. In particular all
+reflections are oblique. The construction uses an open neighborhood of this orbit
+in the \emph{full} section, including variations in all remaining coordinates. The
+error estimates in $\delta$ are for fixed earlier parameters. This proves
+Proposition~\ref{prop:flight}. We require no uniform lower
+bound for the size of the neighborhood as the nodes coalesce. With a
+single transverse mode the first-order positions would run along a
+line segment, so the circular variation requires $d\ge3$.
+
+\section{Placing the impacts on one distance sphere}\label{sec:distance}
+
+We now realize the oblique circuits of Proposition~\ref{prop:flight}
+on a distance sphere. The normals from the chosen vertices and their
+incident chords nearly coincide in the thin tube. In units of the
+transverse displacement $\delta$, the chords will miss the intended
+radial lines by order $Q^{-1}$ while the normals deviate from them by
+only $O(Q^{-2})$. This difference allows us to prescribe distances
+without disturbing any of the flights.
+
+\begin{proposition}\label{prop:distance}
+For the ordered parameter choices below, there is a complete smooth
+metric $g$ on $\R^d$ of variable sectional curvature $K<0$, equal to
+the metric \eqref{eq:23} near the chosen circuit, for which open patches around
+all $2Q$ impacts lie on the distance sphere centered at the axial
+midpoint with radius \eqref{eq:30}. An open set in the full collision section
+has primitive period $2Q$ and common time $4Q$.
+\end{proposition}
+
+\subsection{Ambient extension}
+
+Take Fermi coordinates $(b,X)$ along the axis of \eqref{eq:23}, using its parallel
+orthonormal transverse frame. In this section $X$ means the Fermi transverse
+coordinate. Its first differential on either end slice agrees with that of the
+variable $X$ in \eqref{eq:28}, and the Fermi axial coordinate on a slice is
+$\pm1+O(|X|^2)$. We always use the actual slices of \eqref{eq:23}, even after
+passing to Fermi coordinates.
+
+Identify a thin neighborhood of this compact segment with the corresponding Fermi
+neighborhood in complete hyperbolic space. Along the axis the two metrics have
+identical values and vanishing first derivatives by the Fermi construction. Write
+$D=g_*-g_H$ in this chart. Then $D=O(|X|^2)$, $\partial D=O(|X|)$,
+$\partial^2D=O(1)$ with the earlier parameters fixed. Choose a smooth longitudinal
+cutoff $\chi_b$ equal to 1 on an interval slightly larger than $[-1,1]$, supported
+within the continuation on which \eqref{eq:24} is strictly negative. Let $\chi_r$
+be a decreasing smooth cutoff in $\log |X|$ between radii $r_1 e^{-J}$ and $r_1$,
+equal to 1 inside the smaller radius, with
+\[
+ |X|\,|\partial\chi_r|+|X|^2 |\partial^2\chi_r|\le C/J,\qquad J\ge1 .
+\]
+This is obtained by scaling a fixed smooth transition. Use
+\begin{equation}\label{eq:29}
+ g_0=g_H+\chi_b\chi_r D .
+\end{equation}
+Outside the chart keep $g_H$. In these coordinates the second derivatives differ
+by $O(r_1+1/J)$ from the convex interpolation, at the same cutoff value, of the
+two axial second derivatives. Indeed $(\partial\chi_r)(\partial D)$ and
+$(\partial^2\chi_r)D$ are $O(1/J)$, and terms with derivatives
+of $\chi_b$ are $O(r_1)$. First derivatives are $O(r_1)$ and values tend uniformly
+to the common axial values. The curvature tensor at fixed metric and zero first
+derivatives is linear in second derivatives. Hence on all orthonormal planes the
+curvatures approach the corresponding convex interpolation with error
+$O(r_1+1/J)$. The curvature margin in \eqref{eq:24} is positive for the
+fixed parameters. Taking $r_1$ sufficiently small and $J$ sufficiently large gives
+strict negativity everywhere. This argument controls oblique planes. The compact
+change is complete, and $g_0=g_*$ on a thin open tube about the full segment. Let
+$p=(0,0)$ in this chart.
+
+\subsection{Two distance functions on the radial strips}
+
+Write $s=|b|$ on each half of the Fermi tube. We shall make the changes only where
+\[
+                 s\in I_0=[2/3,3/4].
+\]
+On both halves let $r_0=d_{g_0}(p,\cdot)$. Let $r_+$ be $R$ plus the signed
+distance to the end slice, positive on the outer side, where
+\begin{equation}\label{eq:30}
+ \begin{aligned}
+ H(s)&=V(s)/V(1),\\
+ \Delta&=\frac{V'(1)}{V(1)}-\frac{E'(1)}{E(1)}
+         =\frac{\sigma^2 U(1)}{V(1) E(1)^2}>0,\qquad
+ R=1+\tfrac12\Delta\delta^2 .
+ \end{aligned}
+\end{equation}
+Here signed distance means the local normal coordinate obtained from the slice by
+unit normal flow. These functions are defined on a neighborhood of the axial
+portion from $I_0$ to the respective slice, with a small buffer. Both have
+gradient of unit length in $g_0$, and $r_0=s$, $r_+=s+R-1$ on the axis. We justify
+the normal coordinate and give its Hessian explicitly.
+
+Denote the positive transverse Jacobi coefficients on the axis by $q_i=-K_{0i}$.
+Let $H_i$ solve $Y''=q_iY$ with $Y(0)=0,\ Y(1)=1$. Let $P_i$ solve the same
+equation with $P_i(1)=1$ and $P_i'(1)=w'(1)/(2h_i(1))$, the outward curvature of
+the end slice by \eqref{eq:23}. In the limit $\nu\downarrow0$ at fixed $Q,\eta$
+these solutions converge smoothly to $H$ and
+\begin{equation}\label{eq:31}
+ P(s)=H(s)+\Delta[U(s)V(1)-V(s)U(1)] .
+\end{equation}
+This follows by \eqref{eq:25}, the Wronskian and \eqref{eq:30}. On $[2/3,1]$ both
+are bounded below by a fixed positive constant for the parameters under
+consideration. Thus there are no focal points on this axial subsegment for the
+end-slice normal coordinates. The inverse function theorem along the compact
+embedded normal segment gives a single smooth chart in a sufficiently thin
+neighborhood. Indeed a failure of injectivity in every shrinking tube would limit
+to two axial parameters with equal image, necessarily the same parameter,
+contradicting local injectivity. The center distance coordinate is smooth away
+from the center by Cartan--Hadamard.
+
+In the Fermi transverse frame, the transverse Hessians on the axis are diagonal
+with entries $H_i'/H_i$ for $r_0$ and $P_i'/P_i$ for $r_+$. This is the radial
+Jacobi formula for the shape operator, with the second flow started on the end
+slice. In particular, if $D_+=r_+-r_0$, then
+\begin{equation}\label{eq:32}
+ D_+(s,X)=\tfrac12\Delta\delta^2-\tfrac12\sum_i
+       \frac{\Delta_i}{H_i(s)P_i(s)}X_i^2+O(|X|^3),\qquad
+ \Delta_i=H_i'(1)-P_i'(1).
+\end{equation}
+Indeed $H_i'P_i-H_iP_i'$ is the constant $\Delta_i$. There are no linear terms.
+The Taylor estimate holds for differentiated remainders as well, losing one power
+per transverse derivative through order two, and for any fixed number of axial
+derivatives. The constants can depend on all choices before $\delta$. Here
+$\Delta_i$ measures the difference of two principal curvatures at the axial
+endpoint.
+
+\subsection{Where the chords and the normals run}
+
+For a vertex $n$ on the end in question use the tentative radial center line
+\[
+                          X=\delta H(s)u_n .
+\]
+There are $Q$ vertices on each end. Uniformly on $I_0$, in the limit of the first
+variation $\delta\downarrow0$ followed by $\nu\downarrow0$, the transverse
+position divided by $\delta$ on either chord from that vertex is
+\begin{equation}\label{eq:33}
+ H(s)u_n+A(s)(u_n+u_{n\pm1}),\qquad
+ A(s)=\tfrac12\left(\frac{U(s)}{U(1)}-\frac{V(s)}{V(1)}\right).
+\end{equation}
+In fact on the whole chord the transverse Jacobi interpolation is the even
+solution with the endpoint average plus the odd solution with the endpoint half
+difference (taking the given end positive). This gives \eqref{eq:33} by
+\eqref{eq:25} and \eqref{eq:28}. Replacing flight time by Fermi axial position
+makes no difference in the transverse first variation on the axis. The chords are
+graphs over this position for small $\delta$ by transversality to the slices
+throughout the central flight.
+
+For small $\eta$, on $I_0$ one has
+\[
+ H>1/2,\qquad 1/100<A<1/10.
+\]
+Indeed the limiting profile in \sect{sec:flights} gives $H=\sinh s/\sinh1$
+and $A=\sinh(1-s)/(2(\cosh1+3\sinh1)\sinh1)$. Since $|u_n+u_{n\pm1}|=2\sin(\pi/(2Q))\ge2/Q$ and different
+same-end vectors have distance at least $2\sin(\pi/Q)\ge4/Q$, \eqref{eq:33} is
+separated from \emph{every} tentative center line by at least $1/(50Q)$ in scaled
+position. For a different vertex subtract at most $\pi/(10Q)$ from $2/Q$. These
+inequalities give strict room to spare for the tubes
+\begin{equation}\label{eq:34}
+ |X-\delta H(s)u_n|<\gamma\delta/Q,\qquad
+                         \gamma=10^{-3}.
+\end{equation}
+For each fixed sufficiently large $Q$, take $\eta$ small as above, $\nu$ small
+enough that the first variations differ from \eqref{eq:33} by less than
+$1/(500Q)$, and finally $\delta$ sufficiently small. The closed tubes are pairwise
+disjoint on each end and miss the central circuit. This accounts for all its
+segments on either half. The property persists on a full section neighborhood
+since there are only finitely many compact flight and change regions.
+
+At the same time the inward normals of the designated end-slice points lie well
+inside these tubes through the strip. Before any correction their scaled
+transverse position is $P_i(s)(u_n)_i$ to first order, which approaches $P(s)u_n$
+as $\nu\downarrow0$. On $[2/3,1]$,
+\begin{equation}\label{eq:35}
+ \Delta=O(Q^{-2}),\qquad \|P-H\|_{C^j}=O_j(Q^{-2})
+\end{equation}
+for fixed $j$ by \eqref{eq:30}--\eqref{eq:31}, since $q=1$ on this interval and
+$U,V$ and the denominators there have uniform bounds. This is smaller than the
+tube width in scaled position. We will check the normals also within the perturbed
+region.
+
+\subsection{An exact eikonal interpolation}
+
+Choose a smooth increasing $\lambda(s)$ equal to zero near and below $2/3$ and one
+near and above $3/4$. In the strip set
+\[
+ F_*=r_0+\lambda D_+,\qquad m_*=|dF_*|_{g_0}^2-1 .
+\]
+Then
+\begin{equation}\label{eq:36}
+ m_*=-\lambda(1-\lambda)|dD_+|^2
+  +2\lambda' D_+\langle (1-\lambda)dr_0+\lambda dr_+,ds\rangle
+  +(\lambda')^2D_+^2 |ds|^2,
+\end{equation}
+with norms in $g_0$. This identity uses both unit eikonal equations. In particular
+the change vanishes near both strip ends. Let $\chi_n$ be a smooth cutoff, a fixed
+function of $(X-\delta H(s)u_n)/(\gamma\delta/Q)$ equal to one for norm $\le1/2$
+and zero for norm $\ge1$. Define on the two strips
+\begin{equation}\label{eq:37}
+ g=(1+\sum_n\chi_n m_*)g_0 ,
+\end{equation}
+using the vertices of the respective end, and keep $g_0$ elsewhere. In the inner
+half of each tube $|dF_*|_g=1$ exactly.
+
+\paragraph{The cancellation on shrinking supports.}
+In \eqref{eq:32} write $C_i=\Delta_i/(H_iP_i)$. At fixed $Q,\eta$ first
+take $\nu$ so small that
+\[
+ \|C_i-\Delta/(HP)\|_{C^3(I_0)}\le Q^{-4},\qquad
+ \|H_i-H\|_{C^3}+\|P_i-P\|_{C^3}\le Q^{-4}
+\]
+for every $i$, with the last two norms on $[2/3,1]$. This is possible
+by \eqref{eq:24}--\eqref{eq:25} and smooth dependence. Fix the extension
+\eqref{eq:29} before
+decreasing $\delta$. On the closed unit ball in $Z$ use the coordinates
+\[
+ X=\delta\bigl(H(s)u_n+\gamma Z/Q\bigr).
+\]
+Since $|u_n|=1$, substitution in \eqref{eq:32} gives in $C^2(s,Z)$
+\[
+ \frac{2D_+}{\delta^2}
+ =\Delta\left(1-\frac{H}{P}
+      -\frac{2\gamma\,u_n\cdot Z}{QP}
+      -\frac{\gamma^2|Z|^2}{Q^2HP}\right)
+       +O(Q^{-4})+O_{\mathrm{fixed}}(\delta).
+\]
+The subscript $\mathrm{fixed}$ allows dependence on all choices
+preceding $\delta$, including the extension. We take $\delta$ so small
+that the $C^2$ norm of the $O_{\mathrm{fixed}}(\delta)$ remainder is
+strictly less than $Q^{-3}$. By \eqref{eq:35},
+$\Delta=O(Q^{-2})$ and $H/P=1+O_{C^2}(Q^{-2})$.
+Thus the normalized difference is $O_{C^2}(Q^{-3})$.
+The constant term of \eqref{eq:32}, chosen by \eqref{eq:30}, is essential. Cutting
+off an error of order $\delta^2/Q^2$ across a tube of width proportional
+to $\delta/Q$ would cost order one in the second derivatives.
+
+Taking the original partial derivatives before substitution gives
+\[
+ \partial_{X_i}D_+=-C_iX_i+O_{\mathrm{fixed}}(|X|^2),\qquad
+ \partial_sD_+=-\tfrac12\sum_i C_i'X_i^2+O_{\mathrm{fixed}}(|X|^3).
+\]
+Taylor expansion of these derivatives also controls the rescaled
+remainders after two differentiations, since derivatives of the
+substituted $X$ cost at most $O(\delta)$. Decrease $\delta$ again if
+needed. The resulting estimates in $C^2(s,Z)$ are
+\begin{equation}\label{eq:38}
+ D_+=O(\delta^2/Q^3),\qquad
+ (\partial_{X_i}D_+)(s,X)=O(\delta/Q^2),\qquad
+ (\partial_s D_+)(s,X)=O(\delta^2/Q^2).
+\end{equation}
+The coefficients of $g_0^{-1},dr_0,dr_+$ in the original frame,
+after substitution, have bounded $C^2(s,Z)$ norms. At fixed earlier
+parameters they tend in this norm to their constant axial data.
+In \eqref{eq:36} the quadratic differential term is $O(\delta^2/Q^4)$ and the
+term with $\lambda'D_+$ is $O(\delta^2/Q^3)$.
+The cutoff is a fixed function of $Z$. Equation \eqref{eq:36} now gives
+\[
+                 \|\chi_n m_*\|_{C^2(s,Z)}\le C\delta^2/Q^3 .
+\]
+In Fermi variables each differentiation costs at most $C_\gamma Q/\delta$,
+including the motion of the tube center ($\partial_s Z$ at fixed $X$ is
+$O_\gamma(Q)$). The resulting $C^2$ bound is $C_\gamma/Q$ with constants
+independent of $Q$ for the ordered choices. The supports are disjoint.
+
+\paragraph{Uniform control of the metric two-jet.}
+We need a uniform bound on the two-jets of $g_0$ and $g_0^{-1}$ only
+on the shrinking supports of \eqref{eq:37}. On the two axial strips the
+curvature tensor is bounded uniformly by \eqref{eq:25} and diagonality.
+To see what this implies in Fermi coordinates, follow a normal
+geodesic with initial velocity $X$ for time one and express its
+coordinate Jacobi fields in a parallel frame. The data $(e_0,0)$ and
+$(0,e_i)$ give respectively
+\[
+ e_0-\tfrac12\mathcal R(e_0,X)X+O_{\mathrm{fixed}}(|X|^3),
+ \qquad
+ e_i-\tfrac16\mathcal R(e_i,X)X+O_{\mathrm{fixed}}(|X|^3),
+\]
+where $\mathcal R$ is the curvature tensor on the axis. Their inner
+products give uniform bounds on the axial metric two-jet. The metric
+is the identity and its first derivatives vanish along the axis.
+After fixing $Q,\eta,\nu$ and the extension, continuity and compactness
+allow us to shrink the physical supports by decreasing $\delta$.
+We thereby obtain uniform two-jet bounds there and a sectional
+curvature upper bound $-1/2$, using the limit $-1$ from \eqref{eq:25}.
+This step requires no uniform bounds on higher derivatives as the
+nodes coalesce.
+
+The $C^2$ cost $O_\gamma(1/Q)$ of the conformal change thus preserves
+strict negativity for sufficiently large $Q$, on every plane including
+the transition annuli. Off the supports \eqref{eq:29} applies unchanged.
+The metric is complete and is unchanged on the axis and off a compact set. Its
+curvature is variable, for instance by \eqref{eq:25} near $b=0$ compared with the
+exterior.
+
+\subsection{Certification of the center and radius}
+
+We verify that the inward gradient paths from the selected slice points actually
+stay where \eqref{eq:37} gives the unit eikonal equation. First follow the inward
+normal of the slice to the outer edge of the strip. It is a $g_0$ geodesic there
+and has the first variation described after \eqref{eq:34}, so its transverse
+displacement from the tentative center line is $O(\delta/Q^2)$ at that edge, for
+sufficiently small $\delta$.
+
+Within the strip consider the gradient lines of $F_*$ with the original metric,
+parametrized by $s$ decreasing. Their curves are unchanged by conformal
+multiplication. The axial component of the gradient tends to 1 and hence stays
+positive. From the diagonal Hessian formulas and the vanishing Christoffel symbols
+on the axis their equations are
+\[
+ \frac{dX_i}{ds}
+ =\left((1-\lambda)\frac{H_i'}{H_i}+\lambda\frac{P_i'}{P_i}\right)X_i
+      +O(|X|^2+\delta^2 |X|).
+\]
+Here the extra axial term $\lambda' D_+$ changes the denominator by
+$O(\delta^2+|X|^2)$, and the remainder constant may depend on the earlier
+parameters. By \eqref{eq:35} the displayed coefficient differs from $H'/H$ by
+$O(Q^{-2})$. For $W=X-\delta H(s)u_n$ on an $O(\delta)$ neighborhood we obtain
+\[
+ |W'|\le C|W|+C\delta/Q^2+C_{\mathrm{fixed}}\delta^2.
+\]
+First solve in the chart using $g_0$, independently of the transverse
+cutoff. Take $\delta$ small enough that the last term is at most
+$\delta/Q^2$. Gronwall's inequality and continuation on the fixed strip
+give
+\[
+ |W|\le C'\delta/Q^2<\gamma\delta/(2Q)
+\]
+for large $Q$, with $C'$ independent of $Q$ in this order of choice.
+Thus the entire curve lies in the inner half of the tube.
+Conformal multiplication preserves the gradient curves up to
+parametrization, and \eqref{eq:37} now gives a unit gradient throughout an open
+neighborhood of this path. Above the strip it agrees with the gradient of $r_+$,
+and below with that of $r_0$.
+
+The $r_0$ segment from the inner edge to $p$ misses both modified strips except at
+its starting edge. Indeed those radial geodesics converge in $C^1$ to the axial
+segment by smooth dependence of the exponential inverse, with strictly monotone
+signed axial coordinate all the way to the center. The same clearance and
+monotonicity hold for all points in a sufficiently small open slice patch about
+each selected vertex. Unit gradients have geodesic integral curves since
+$\nabla_{\nabla F}\nabla F=\tfrac12\nabla|\nabla F|^2=0$. The three pieces match
+on open end regions. Their total length from $p$ to the slice is exactly $R$ by
+telescoping $r_0,F_*,r_+$. Since the final ambient manifold is complete and simply
+connected with $K<0$, these geodesics are globally minimizing. The selected
+patches therefore lie on \emph{one and the same distance sphere}
+$\{d_g(p,\cdot)=R\}$ and their outward normals agree. The patches are relatively
+open in this sphere since the two hypersurfaces are regular and have the same
+dimension.
+
+By \eqref{eq:33}--\eqref{eq:34} the entire nearby family of flights from
+\sect{sec:flights} is unchanged. Shrink to an open section patch using only the
+certified impact patches for its $2Q$ legs. Every open chord lies inside the ball
+by strict convexity of squared distance, so no unintended earlier hit is possible.
+The reflection laws agree at each hit. We obtain the common time $4Q$ and
+primitive collision period $2Q$, with positive measure in the full section. The
+actual axial sphere points have $s=R>1$, since the axial geodesic was unchanged.
+In particular the auxiliary axial orbit has been excluded.
+
+This last observation also separates the slice and the sphere in the
+analytic end chart of \eqref{eq:23}. There $q=1$ and the changes of
+variable in \eqref{eq:22} are analytic. For fixed earlier parameters
+\eqref{eq:37} tends to $g_0$ in $C^1$ as $\delta\downarrow0$. The
+radial geodesics to points tending to an axial endpoint therefore
+converge in $C^1$ to the unique axial segment, by compactness of the
+initial directions and uniqueness for $g_0$. Thus the sphere is a
+transverse graph near the end, containing the nearby impact patches
+and the axial point. If this graph were analytic on that connected
+neighborhood, the original end-slice equation would extend from a
+patch to the axis, contradicting $R>1$.
+
+To summarize the quantifiers, fix $d$, then take $Q$ sufficiently
+large and even. Take $\eta$ small for \eqref{eq:21} and the strip comparisons,
+then $\nu>0$ small for the curvature, first variation and Jacobi
+estimates. Fix $r_1,J$ in \eqref{eq:29}. Finally take $\delta>0$ sufficiently
+small for the tube inclusions, Taylor estimates and clearance.
+Only then do we shrink the open section. This proves
+Proposition~\ref{prop:distance} and the geometric assertion of
+Theorem~\ref{thm:main} in the remaining dimensions.
+
+\section{From the common return to spectral clusters}\label{sec:spectrum}
+
+In both constructions the exponential diffeomorphism and completeness
+give a compact ball with smooth boundary. The chord inequality in
+\sect{sec:diam} rules out earlier hits. The impact law is
+$v_{\rm out}=v_{\rm in}-2\langle v_{\rm in},n\rangle n$.
+Indeed the tangential covector is preserved and the normal speed
+reversed. In higher dimensions this follows from diagonality in
+the original slice coordinates and equality of the slice and sphere normals.
+
+Collision flux is wall area times angular measure times absolute normal
+speed, or symplectic volume in tangential cotangent coordinates.
+Flowing a smaller open patch for a short interval inside a flight
+gives an open set of positive Liouville measure. Every state there
+returns at time $T$ after the same even number of transverse hits.
+A shorter return would induce an earlier collision return. Homogeneity
+of $|\xi|_g$ gives the time-$T$ identity on an open cone.
+
+\subsection{A global one-derivative gain}
+
+Let $H=\sqrt{-\Delta_{\mathcal B}}$ for scalar Dirichlet or Neumann conditions,
+acting on half-densities by the unitary change of density. Write
+$U(t)=\exp(-itH)$. Choose a classical order-zero pseudodifferential operator $A$,
+with compact interior input and output cutoffs, nonzero principal symbol $a$, norm
+at most one, and full microsupport in a small connected cone whose closure
+at unit frequency is contained in the regular patch. For each boundary condition we claim that
+there is a constant
+$|\gamma|=1$ for which
+\begin{equation}\label{eq:39}
+ V=(U(T)-\gamma)A:\ L^2\longrightarrow H^1(\Omega)
+                     \quad\text{bounded}.
+\end{equation}
+Here the image has zero boundary trace for the Dirichlet case.
+
+\paragraph{The localized graph and the symbol.}
+We use the transverse construction of Guillemin and Melrose \cite{GM}
+and the graph calculus of H\"ormander \cite{Hormander}. With an interior
+output cutoff, Jakobson, Safarov and Strohmaier
+\cite[Theorem 5.1]{JSS} give a Fourier integral operator for the
+homogeneous billiard graph. We use only ordinary smooth reflection
+along the fixed itinerary. The data $(A,-iHA)$ select a single
+half-wave branch microlocally.
+
+The interior Hamiltonian $h=|\xi|_g$ satisfies
+$\xi\cdot\partial_\xi h-h=0$ by homogeneity. The scalar Laplacian on
+half-densities has zero subprincipal symbol. The square-root composition
+law gives the same vanishing for $H$ in the interior. The leading
+transport is therefore canonical half-density transport. At an impact
+the phases agree on the boundary, and the two normal roots have equal
+magnitudes and opposite signs. Cancellation of boundary values gives
+$-1$ for Dirichlet, and cancellation of normal derivatives gives $+1$
+for Neumann, as in \cite[Lemma 5.3(iii)]{JSS}. All hits are transverse.
+Phase changes contribute locally constant Maslov factors.
+
+At time $T$ the graph is diagonal, so the localized operator is
+pseudodifferential by \cite[Example 4.10]{JSS}. Canonical transport on
+the diagonal is the identity on half-densities. Shrinking to a connected
+patch makes the resulting scalar $\gamma$ constant, and the symbol is
+$\gamma a$. The even number of impacts gives the same leading factor
+for the two boundary conditions. Subtraction of $\gamma A$ thus
+lowers the interior order by one.
+
+\paragraph{Control of the whole output.}
+The two interior cutoffs in the localized statement leave the rest of
+the output to be estimated. The operator $HA$ is smoothing off the spatial
+diagonal up to the boundary. Indeed on smooth inputs
+\[
+ HA=\frac{1}{2\sqrt{\pi}}\int_0^\infty
+             (I-e^{-tH^2})A\,\frac{dt}{t^{3/2}}.
+\]
+Near the boundary, separation from the interior support of $A$ makes
+the small-time heat kernel and all its derivatives vanish to every
+order in $t$. Interior pseudodifferential calculus handles the remaining
+off-diagonal pairs. At large time the heat kernel has bounded derivatives
+and $t^{-3/2}$ is integrable, even with a Neumann zero mode.
+
+Construct the incident and reflected phases and solve the transport
+equations to all orders, with cutoffs equal to one on the compact
+transported support at unit frequency. The residual in the wave equation,
+the boundary mismatch and the error in the initial data are smooth
+kernels. To check compatibility, for smooth input $f$ the function
+$Af$ is compactly supported in the interior and belongs to the domain
+of every power of $H$. The even powers of $H$ on $Af$ are given by the local
+Laplacian, and $HAf$ also belongs to all these domains. Thus all
+induced boundary conditions at time zero hold for the exact Cauchy
+data. The errors obtained by subtracting the parametrix satisfy the
+corresponding inhomogeneous compatibility conditions. Lifting the
+smooth boundary error and applying wave energy estimates, with
+differentiation for the higher norms, gives a smooth correction up to
+the boundary. In particular it maps $L^2$ to $H^1$. At the return all
+transported singularities are strictly interior. This proves \eqref{eq:39}
+globally. In the Dirichlet case the trace vanishes first on smooth
+inputs and then by continuity. By the form-domain characterization,
+$H^1_0$ for Dirichlet and $H^1$ for Neumann, $(1+H)V$ is bounded.
+
+\subsection{Counting the captured frequencies}
+
+For an orthonormal eigenbasis $H u_j=\lambda_j u_j$ put $w_j=\|A^*u_j\|^2\le1$.
+Since $V^*u_j=(e^{iT\lambda_j}-\overline\gamma)A^*u_j$, the
+adjoint of the bound for $(1+H)V$ gives
+\begin{equation}\label{eq:40}
+ |e^{-iT\lambda_j}-\gamma|^2 w_j
+        =\|V^*u_j\|^2\le C(1+\lambda_j)^{-2}.
+\end{equation}
+The interior local Weyl law gives
+\begin{equation}\label{eq:41}
+ \sum_{L\le \lambda_j\le 2L}w_j
+   =\left((2\pi)^{-d}\int_{1\le|\xi|_g\le2}|a(x,\xi)|^2\,dx\,d\xi
+      +o(1)\right)L^d .
+\end{equation}
+Only the leading term is needed. For instance the compactly interior heat
+parametrix for $\operatorname{Tr}(A^* e^{-tH^2} A)$ gives the leading integral
+with weight $\exp(-|\xi|_g^2)$ times $t^{-d/2}$. Karamata's Tauberian theorem for
+the positive spectral measure and
+homogeneity give \eqref{eq:41}. The possible atoms at the shell endpoints are
+$o(L^d)$ by comparison at $(1\pm\epsilon)L$ and $(2\pm\epsilon)L$,
+then letting $\epsilon\downarrow0$. The ordinary one-term count is $O(L^d)$ for
+the smooth compact domain, also from the heat bound.
+
+Write $\Lambda=(2\pi/T)(\mathbb Z+\alpha)$ with $e^{-2\pi i\alpha}=\gamma$. For
+$s=\dist(\lambda,\Lambda)\le\pi/T$ one has
+$|e^{-iT\lambda}-\gamma|=2\sin(Ts/2)\ge2Ts/\pi$.
+Hence in the shell, if $s>B/L$, \eqref{eq:40} gives $w_j\le C''B^{-2}$
+at $\lambda=\lambda_j$. The total weight there is at most $C' B^{-2} L^d$.
+Take $B$ fixed so large that this is less than half the leading mass of
+\eqref{eq:41}. Since $w_j\le1$ and only $O(L)$ lattice points are involved, some
+interval centered at $r\in\Lambda$ with $r\asymp L$ contains
+\begin{equation}\label{eq:42}
+ \#\{j:|\lambda_j-r|\le B/L\}\ \ge c L^{d-1}
+\end{equation}
+for every sufficiently large shell. The center may depend on the boundary
+condition. As $r\asymp L$, the half-width is at most $C/r$ and the energy
+width is bounded. Positivity precludes cancellation by other orbits.
+
+If $N_{\mathcal B}(\lambda)=a\lambda^d+b\lambda^{d-1}+o(\lambda^{d-1})$,
+subtract the expansions at $r\pm 2B/L$. The polynomial difference is
+$O(L^{d-2})$ and the errors give $o(L^{d-1})$, contradicting
+\eqref{eq:42} for either boundary condition. This proves
+Theorem~\ref{thm:main}.
+
+\newpage
+\section*{Scope of the finite checks}
+
+The accompanying \texttt{verify.py} checks the rational screen matrices,
+the projective interval covering and the rational Riccati bounds.
+It tests the eikonal algebra on sample rational coframes and checks
+selected derivative, iteration and counting exponents. Floating-point
+tests include radial shooting, the concentrated Jacobi profile, axial
+curvature samples, normal and chord separation, and quadrature of the
+cut formula. The winding checks use exact fractions for selected $Q$.
+The axial and clearance tests use different scales. These finite checks
+do not establish the nonlinear identity, convergence, global curvature
+sign, distance matching or spectral estimates, which are proved above.
+
+\section*{Author contributions and use of AI}
+
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{GM}
+V.~Guillemin and R.~Melrose,
+The Poisson summation formula for manifolds with boundary,
+\emph{Adv. Math.} \textbf{32} (1979), no.~3, 204--232.
+\doi{10.1016/0001-8708(79)90042-2}.
+
+\bibitem{Hormander}
+L.~H\"ormander,
+\emph{The Analysis of Linear Partial Differential Operators},
+vols.~III and IV, Grundlehren der mathematischen Wissenschaften,
+vols.~274 and 275, Springer, Berlin, 1985.
+
+\bibitem{Ivrii}
+V.~Ya.~Ivrii,
+Second term of the spectral asymptotic expansion of the Laplace--Beltrami
+operator on manifolds with boundary,
+\emph{Funct. Anal. Appl.} \textbf{14} (1980), no.~2, 98--106.
+\doi{10.1007/BF01086550}.
+
+\bibitem{Review}
+V.~Ivrii,
+100 years of Weyl's law,
+\emph{Bulletin of Mathematical Sciences} \textbf{6} (2016), no.~3, 379--452.
+\doi{10.1007/s13373-016-0089-y}.
+
+\bibitem{JSS}
+D.~Jakobson, Yu.~Safarov and A.~Strohmaier,
+The semiclassical theory of discontinuous systems and ray-splitting
+billiards, with an appendix by Y.~Colin de Verdi\`ere,
+\emph{Amer. J. Math.} \textbf{137} (2015), no.~4, 859--906.
+\doi{10.1353/ajm.2015.0027}.
+
+\bibitem{LLUZ}
+F.~Liu, X.~Liu, R.~Ures and Y.~Zhang,
+Positive Liouville entropy near the round two-sphere,
+preprint, December 7, 2026.
+\href{https://arxiv.org/abs/2612.10547}{\texttt{arXiv:2612.10547}}.
+
+\bibitem{NS}
+M.~Novitskii and Yu.~Safarov,
+Periodic points of quasianalytic Hamiltonian billiards,
+preprint, 2001.
+\href{https://arxiv.org/abs/math/0110134}{\texttt{arXiv:math/0110134}}.
+
+\bibitem{Gevrey}
+Q.~Peng and P.~Wu,
+Periodic trajectories in convex Riemannian billiards:
+analytic rigidity and Gevrey examples,
+Zenodo preprint, 2026.
+\doi{10.5281/zenodo.25661631}.
+
+\bibitem{Criterion}
+Q.~Peng and P.~Wu,
+Counterexamples in every dimension and an exact dynamical criterion
+for two-term Weyl laws in Riemannian billiards,
+Zenodo preprint, 2026.
+\doi{10.5281/zenodo.25724621}.
+
+\bibitem{Thresholds}
+P.~Wu and Q.~Peng,
+\href{https://github.com/zxcipo753/curvature-thresholds-periodic-billiards-two-term-weyl-law-all-dimensions}{Curvature thresholds for periodic billiards and the two-term Weyl law in all dimensions},
+preprint, 2026.
+
+\bibitem{Clusters}
+P.~Wu and Q.~Peng,
+Spectral clusters and Weyl remainders in Riemannian billiards of
+variable curvature,
+Zenodo preprint, 2026.
+\doi{10.5281/zenodo.25688439}.
+
+\end{thebibliography}
+\end{document}

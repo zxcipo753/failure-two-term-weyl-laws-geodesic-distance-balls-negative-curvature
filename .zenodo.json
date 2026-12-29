@@ -1,0 +1,28 @@
+{
+  "title": "Failure of Two-Term Weyl Laws on Geodesic Distance Balls in Complete Negatively Curved Manifolds",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "email": "qianpeng@student.unimelb.edu.au"
+    }
+  ],
+  "description": "For every $d\\ge 2$ we construct a complete smooth metric of variable, strictly negative sectional curvature on $\\mathbb{R}^d$ and a geodesic distance ball for which both the Dirichlet and the Neumann two-term Weyl laws fail. An open set in the full collision section returns at a common time. The distance constraint forces a nonzero shear along every diameter, so our open periodic families must avoid normal incidence. On a surface we invert a scalar action for six reflected legs. In higher dimensions we construct equal transverse rotations and change the metric along disjoint radial tubes to put open impact patches at exactly the same distance from one point. For each boundary condition, intervals of width $O(\\lambda^{-1})$ contain at least $c\\lambda^{d-1}$ eigenfrequencies along an unbounded sequence of centers $\\lambda$.",
+  "language": "eng",
+  "keywords": [
+    "Weyl law",
+    "spectral clusters",
+    "Riemannian billiards",
+    "geodesic balls",
+    "negative curvature",
+    "Hadamard manifolds"
+  ]
+}

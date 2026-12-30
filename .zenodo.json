@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -15,7 +15,7 @@
       "email": "qianpeng@student.unimelb.edu.au"
     }
   ],
-  "description": "For every $d\\ge 2$ we construct a complete smooth metric of variable, strictly negative sectional curvature on $\\mathbb{R}^d$ and a geodesic distance ball for which both the Dirichlet and the Neumann two-term Weyl laws fail. An open set in the full collision section returns at a common time. The distance constraint forces a nonzero shear along every diameter, so our open periodic families must avoid normal incidence. On a surface we invert a scalar action for six reflected legs. In higher dimensions we construct equal transverse rotations and change the metric along disjoint radial tubes to put open impact patches at exactly the same distance from one point. For each boundary condition, intervals of width $O(\\lambda^{-1})$ contain at least $c\\lambda^{d-1}$ eigenfrequencies along an unbounded sequence of centers $\\lambda$.",
+  "description": "In every dimension $d\\ge 2$, both the Dirichlet and Neumann two-term Weyl laws can fail on a geodesic distance ball in a complete smooth metric with variable $K<0$ and arbitrarily small $|K+1|$. On surfaces the open family of returning rays can have any prescribed least collision period at least four. A separate surface construction makes the three-hit return agree with the identity to infinite order at one state. In higher dimensions every even period at least four is realized, with arbitrary pinching for even periods at least $2d$. A pair of complementary rotations and an interpolation of radial Jacobi fields place all impacts on the same sphere. Clusters of at least $c r^{d-1}$ eigenfrequencies occur in windows of width $O(1/r)$ at every sufficiently large center of an arithmetic progression. In dimensions $d\\ge3$, quasianalyticity characterizes the normalized log-convex Denjoy–Carleman classes in which either two-term law holds on all such balls.",
   "language": "eng",
   "keywords": [
     "Weyl law",
@@ -23,6 +23,8 @@
     "Riemannian billiards",
     "geodesic balls",
     "negative curvature",
-    "Hadamard manifolds"
+    "Hadamard manifolds",
+    "quasianalyticity",
+    "periodic trajectories"
   ]
 }

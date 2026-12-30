@@ -84,9 +84,86 @@ def exact_screen():
           " Riccati bracket")
 
 
+def exact_square():
+    # The endpoint rows fix one entry of each transfer. Choose rational
+    # unimodular representatives. This checks the reset algebra, not
+    # realization by a particular Jacobi equation.
+    B = F(12, 5)
+    for theta in (F(0), F(1, 5), F(1, 100)):
+        rows = [(F(1), F(0)), (F(0), B), (-F(1), theta*B), (theta, -B)]
+        lengths = [B, B, B*(1-theta**2), B]
+        if theta:
+            check(all(determinant((rows[j], rows[i])) != 0
+                      for j in range(4) for i in range(j)), "distinct lines")
+        transfers, departures, arrivals = [], [], []
+        for j, b in enumerate(lengths):
+            x, y = rows[j], rows[(j+1) % 4]
+            check(determinant((x, y)) == b, "endpoint determinants")
+            a = d = F(13, 5)
+            P = ((a, b), ((a*d-1)/b, d))
+            initial = (x, tuple((v-a*u)/b for u, v in zip(x, y)))
+            terminal = mul(P, initial)
+            check(determinant(initial) == 1 and terminal[0] == y,
+                  "Jacobi interpolation")
+            check(terminal[1] == tuple((d*v-u)/b for u, v in zip(x, y)),
+                  "arrival derivative")
+            transfers.append(P)
+            departures.append(initial[1])
+            arrivals.append(terminal[1])
+        total = IDENTITY
+        for j in range(4):
+            i = (j+1) % 4
+            difference = tuple(x-y for x, y in zip(arrivals[j], departures[i]))
+            check(determinant((rows[i], difference)) == 0, "reset direction")
+            scale = next(x/y for x, y in zip(difference, rows[i]) if y)
+            check(scale > 0, "positive reset")
+            if not theta:
+                check(scale == 2*F(13, 5)/B, "symmetric reset")
+            total = mul(((1, 0), (-scale, 1)), mul(transfers[j], total))
+        check(total == IDENTITY, "four returns")
+    print("PASS exact   square endpoint rows, derivative jumps and return")
+
+
+def exact_interpolation():
+    # Rational samples of the quadratic terms in (30)--(38).
+    # U=cosh(ell), V=sinh(ell), u=cosh(s), v=sinh(s).
+    for w in (F(1, 3), F(2, 3), F(4, 5)):
+        U, V = (1+w*w)/(1-w*w), 2*w/(1-w*w)
+        u, v = F(5, 4), F(3, 4)
+        H, Hp = v/V, u/V
+        A, Ap = (u/U-H)/2, (v/U-Hp)/2
+        for h in (F(1), F(3, 4), F(1, 10)):
+            # tan(omega/2)=h. The two angles are pi-omega and omega.
+            c = (2*h*h/(1+h*h), 2/(1+h*h))
+            gaps = [x/(2*U*V) for x in c]
+            ms = [(V/U)**2/((V/U)**2+t*t) for t in (1/h, h)]
+            for i, m in enumerate(ms):
+                check(U/V-U*V/(m+V*V) == gaps[i], "terminal shape gap")
+                for t in (F(0), F(1, 4), F(1)):
+                    B, Bp = H+t*c[i]*A, Hp+t*c[i]*Ap
+                    check(B > 0 and Hp*B-H*Bp == t*gaps[i], "Wronskian")
+                    # Differentiate B'/B in t, at fixed s.
+                    check(c[i]*(Ap*B-A*Bp) == -gaps[i], "shape derivative")
+                    # B''=B, so (B'/B)' + (B'/B)^2=1.
+                    check((B*B-Bp*Bp)/B**2+(Bp/B)**2 == 1, "Riccati")
+            if h != 1:
+                m, n = ms
+                x = v*v
+                divided = (m*(1-m)/(m+x)-n*(1-n)/(n+x))/(m-n)
+                check(divided-x*(1+x)/((m+x)*(n+x)) == -1,
+                      "transverse curvature")
+            for a in (F(0), F(1, 5), F(1), F(-2)):
+                X = ((1-a*a)/(1+a*a), h*2*a/(1+a*a))
+                check(sum(D*z*z for D, z in zip(gaps, X)) == gaps[0],
+                      "ellipse cancellation")
+    print("PASS exact   complementary angles, curvature, ellipse and moving fields")
+
+
 def exact_eikonal():
     # Work in a g0-orthonormal coframe. Sample the three differentials
-    # dr0, dr+, ds in (36), keeping the first two exactly unit.
+    # dr0, dr+, ds in the uncorrected affine blend. This tests the
+    # general conformal normalization only. The Riccati correction above
+    # is checked separately.
     def unit(p, q):
         d = 1+p*p+q*q
         return ((1-p*p-q*q)/d, 2*p/d, 2*q/d)
@@ -111,7 +188,7 @@ def exact_eikonal():
         if j in (0, 5):
             check(m == 0, "strip ends")
         intervals += 1
-    # Cancellation on the unit circle in (32) after x=delta*(H*u+Z/Q).
+    # Auxiliary equal-angle scale check for (32) near the H-circle.
     for Q in (16, 32, 64, 128, 1024, 4096):
         H = F(2, 3)
         delta_shape = F(3, Q**2)
@@ -140,11 +217,11 @@ def exact_loss():
         check(-2*a+122 < -F(3, 2)*(a+1), "bootstrap exponent")
     check(85-2000//2 < -600, "smoothing tail")
     for dim in range(2, 20):
-        # Shell weight times per-eigenvalue phase defect squared, and
-        # the loss of one power in passing from shells to single clusters.
-        check((dim-2)+2 == dim and (dim-1) > (dim-2), "cluster powers")
+        # Cell mass, second moment and the first-moment error in (41)--(42).
+        check((dim-3)+2 == dim-1 and (dim-1)+(dim-3) == 2*(dim-2),
+              "cell powers")
     print("PASS exact   chain-rule exponents, smoothing, bootstrap,"
-          " shell/cluster powers")
+          " cell/cluster powers")
 
 
 def e(x):
@@ -257,10 +334,9 @@ def smooth_axis(Q=256, eta=1e-6, M=3):
                        +(fs[i]/z-fs[j]/other)/(offsets[j]-a))
                 largest = max(largest, sec)
     check(largest < 0., "sampled axial curvature")
-    print("PASS numeric smooth impulse, 2 sigma^2 I'/I=%.9f,"
-          " largest sampled axis K=%.8g" % (ratio, largest))
-    # The Q=256 sample is for the axial calculation. Test the smaller
-    # half-tube clearance estimate at its own, much larger frequency.
+    print("PASS numeric Q=%d smooth impulse, 2 sigma^2 I'/I=%.9f,"
+          " largest sampled axis K=%.8g" % (Q, ratio, largest))
+    # The fixed-strip clearance estimate uses its own larger Q.
     Q = 2**18
     sigma = tan(pi/(2*Q))*v1/u1
     delta_shape = sigma*sigma*u1/(v1*(sigma*sigma*u1*u1+v1*v1))
@@ -305,23 +381,46 @@ def action_tests():
                         summands.append(val)
                     parts.append(fsum(summands)/256)
                 close(truth+fsum(parts), 1., 2e-9)
-    for Q in (8, 16, 64, 256):
+    for Q in (2, 3, 4, 5, 7, 8, 16, 63, 64, 256):
         r = F(Q-1, Q)
         check(2*Q*r/2 == Q-1, "angle period")
-        check(all((n*r/2).denominator > 1 for n in range(1, 2*Q)),
+        check(all((n*r/2).denominator > 1 for n in range(2, 2*Q, 2)),
               "least period")
         uv = [(cos(i*pi*float(r)), sin(i*pi*float(r))) for i in range(2*Q)]
         for j, (x, y) in enumerate(uv):
+            h = tan(pi/(2*Q))
+            y2 = h*sin(j*pi/Q)
+            close((1-cos(pi/Q))*x*x+(1+cos(pi/Q))*y2*y2, 1-cos(pi/Q))
+            if Q == 4 and j == 1:
+                # This pair is parallel despite the nonzero clearance.
+                close(x, -y)
+                close(y2, h*cos(j*pi/Q))
+            for sign in (-1, 1):
+                # Minimize the squared normalized distance over the whole
+                # affine segment 0 <= z <= 1 for each sampled Q,j and sign.
+                C, S = cos(j*pi/Q), sin(j*pi/Q)
+                dx, dy = h*C, S/h
+                px, py = sign*S, sign*C
+                z = max(0., min(1., -(px*dx+py*dy)/(dx*dx+dy*dy)))
+                check(hypot(px+z*dx, py+z*dy) > 1e-9,
+                      "complementary chord clearance")
+                close(x+uv[(j+sign) % (2*Q)][0],
+                      (1-cos(pi/Q))*x-sign*sin(pi/Q)*y)
+                close(y2+h*sin((j+sign)*pi/Q),
+                      (1+cos(pi/Q))*y2+sign*sin(pi/Q)*h*cos(j*pi/Q))
             a, b = uv[j-1]
             close(hypot(x+a, y+b), 2*sin(pi/(2*Q)))
-    print("PASS mixed   action cuts, exact winding, and circular variation")
+    print("PASS mixed   action cuts, winding, ellipse and chord clearance")
 
 
 if __name__ == "__main__":
     exact_screen()
+    exact_square()
+    exact_interpolation()
     exact_eikonal()
     exact_loss()
     surface_rays()
+    smooth_axis(Q=2)
     smooth_axis()
     action_tests()
-    print("Finite checks only. See main.pdf for the analytic proofs.")
+    print("Finite checks only. See main.tex for the analytic proofs.")
